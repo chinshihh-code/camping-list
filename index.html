@@ -150,7 +150,7 @@ const $=i=>document.getElementById(i);
 const TABS=[['shop','採買'],['pack','打包'],['meal','每餐食材'],['time','時程'],['cookie','餅乾手作'],['recipe','食譜'],['own','自備清單']];
 const FIX={own:[]};
 const NEW='__new__';
-const API='';
+const API='https://script.google.com/macros/s/AKfycbys2fpxOJ3IDpn9IxWiJQMI67Fmyyx0U2tlumGuoucewydUHZnurH9Qh9dem6Joh11MlA/exec';
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('camp-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('camp-'+k,JSON.stringify(v))}catch{}}};
 let base=store.get('base',null),queue=store.get('queue',[]),token=store.get('token',''),busy=false;
 let items=[],loaded=false,tab='shop',edit=null,undoFn=null,tm=0;
