@@ -100,6 +100,11 @@ h2 .t{flex:1;overflow-wrap:anywhere}h2 button{flex:none;font-size:15px;font-weig
 .menu{padding:0;overflow:hidden}.menu summary{padding:12px 16px;font-weight:900;font-size:18px;cursor:pointer;min-height:44px}
 .menu button{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;width:100%;text-align:left;border-top:1px solid var(--line);padding:9px 16px;line-height:1.45;align-items:start}.menu button>b{font-weight:900;color:var(--btn);overflow-wrap:anywhere}
 .menu span span{display:block}.menu i{font-style:normal;font-size:13px;font-weight:700;background:var(--fill);border-radius:6px;padding:1px 6px;margin-right:7px}.menu em{font-style:normal;color:var(--soft)}
+.lb{display:block;margin-top:14px;font-weight:500}.dr{display:grid;grid-template-columns:minmax(0,1fr) 88px 44px;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}.dr b{font-weight:700;overflow-wrap:anywhere}dialog .dr select,dialog .ir input{margin:0}
+.dr button,.ir button{font-size:15px;color:var(--red);font-weight:700}.ir{display:grid;grid-template-columns:minmax(0,1fr) 96px 44px;gap:8px;margin-top:8px}
+#ll button{display:block;width:100%;text-align:left;border-bottom:1px solid var(--line);padding:9px 0}#ll b{display:block;font-weight:700}#ll span{display:block;color:var(--soft);font-size:15px}
+#vl label{display:flex;gap:10px;align-items:center;min-height:44px;border-bottom:1px solid var(--line);font-size:16px}#vl label input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--btn)}#vl .v{padding:8px 0;border-bottom:1px solid var(--line)}#vl em{font-style:normal;color:var(--soft);font-size:14px;margin-left:auto;text-align:right}
+.menu .lib{display:block;border-top:1px solid var(--line);color:var(--btn);font-weight:700}
 .clr{color:var(--red)!important}
 .jump button[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}
 .view li{font-size:18px}.view li label{padding:14px 0}.view li input{width:30px;height:30px}.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.jump button{border:1px solid var(--soft);border-radius:99px;padding:0 14px;font-weight:700;font-size:15px}
@@ -137,9 +142,16 @@ dialog h3{font-size:17px;margin:22px 0 2px}dialog p{margin:6px 0;color:var(--sof
 <div class="row" id="mv"><button type="button" class="line" id="up">往上移</button><button type="button" class="line" id="down">往下移</button></div>
 <p id="gp" role="status"></p>
 <div class="acts"><button type="button" class="del" id="gdel">刪除標題</button><button type="button" data-x="gd" style="padding:0 12px">取消</button><button class="main">儲存</button></div></form></dialog>
-<dialog id="md" aria-labelledby="mh"><form id="mf"><h2 id="mh">改菜單</h2>
-<label>大人<input id="m0" maxlength="60" placeholder="和小孩不同才填" autocomplete="off"></label><label>小孩<input id="m1" maxlength="60" placeholder="和大人不同才填" autocomplete="off"></label><label>一起吃<input id="m2" maxlength="70" autocomplete="off"></label>
-<div class="acts"><button type="button" data-x="md" style="padding:0 12px">取消</button><button class="main">儲存</button></div></form></dialog>
+<dialog id="md" aria-labelledby="mh"><h2 id="mh">改菜單</h2><div id="ml"></div>
+<label class="lb">加一道菜<select id="mp"></select></label><button type="button" class="line" id="mn">＋ 新的菜</button>
+<div class="acts"><button type="button" data-x="md" style="padding:0 12px">取消</button><button type="button" class="main" id="ms">儲存</button></div></dialog>
+<dialog id="ld" aria-labelledby="lh"><h2 id="lh">我的菜色</h2><p>點菜名可以改食材。</p><div id="ll"></div><button type="button" class="line" id="ln">＋ 新的菜</button>
+<div class="acts"><button type="button" class="main" data-x="ld">關閉</button></div></dialog>
+<dialog id="rd" aria-labelledby="rh"><form id="rf"><h2 id="rh">新的菜</h2><label>菜名<input id="r1" required maxlength="40" autocomplete="off"></label>
+<h3>要用的食材</h3><p>一格寫一樣，數量可不填。</p><div id="rl"></div><p id="rp" role="status"></p>
+<div class="acts"><button type="button" class="del" id="rdel">刪除這道菜</button><button type="button" data-x="rd" style="padding:0 12px">取消</button><button class="main">儲存</button></div></form></dialog>
+<dialog id="vd" aria-labelledby="vh"><h2 id="vh">食材會這樣變</h2><div id="vl"></div>
+<div class="acts"><button type="button" data-x="vd" style="padding:0 12px">取消</button><button type="button" class="main" id="vgo">確定</button></div></dialog>
 <dialog id="cd" aria-labelledby="ch"><h2 id="ch">刪除全部未分類？</h2><p id="cp"></p>
 <div class="acts"><button type="button" data-x="cd" style="padding:0 12px">取消</button><button type="button" class="main" id="cgo" style="background:#c3202b;color:#fff">全部刪除</button></div></dialog>
 <dialog id="fd" aria-labelledby="fh"><form id="ff"><h2 id="fh">新增食材</h2>
@@ -222,8 +234,24 @@ const setCfg=(id,name,done)=>add(id,{tab:id.startsWith('_t-')?id.slice(3):'shop'
 // ---- 食材：拆成一項一樣，總表自動加總 ----
 function cut(n){const m=n.match(/^(.+?)\s*(半[顆個條包]|\d+(?:\.\d+)?\s*[^\d\s]{1,3})$/);return m?[m[1],m[2]]:[n,'']}
 const MENU={五晚:['酸菜魚','咖哩','炒水蓮、牛排和杏鮑菇、塩昆布高麗菜'],六早:['','','可頌／蛋／火腿／生菜／蝦仁'],六午:['','','咖哩飯＋韓式年糕（泡菜豬肉玫瑰年糕）'],六下午:['','','烤香腸、奶油馬鈴薯'],六晚:['麻辣火鍋','牛奶鍋',''],日早:['','','可頌／蛋／火腿／生菜／蝦仁、蛋餅']};
+const FOOD={酸菜魚:['酸菜魚鍋底','魚片','豆腐','金針菇'],咖哩飯:['咖哩','白米'],炒水蓮:['水蓮','蒜頭'],牛排和杏鮑菇:['翼板牛排','杏鮑菇','葱塩'],塩昆布高麗菜:['高麗菜','塩昆布'],'可頌／蛋／火腿／生菜／蝦仁':['可頌','蛋','火腿片','生菜','蝦仁'],泡菜豬肉玫瑰年糕:['韓式年糕','玫瑰醬包','起士絲','豬五花肉','泡菜','洋葱','青葱','高麗菜'],烤香腸:['香腸'],奶油馬鈴薯:['水煮馬鈴薯','無塩奶油','起士絲'],麻辣火鍋:['麻辣火鍋鍋底'],牛奶鍋:['牛奶鍋鍋底'],火鍋料:['牛肉片','羊肉片','牛肉丸','春菊','高麗菜','香菇','金針菇','豆腐','火鍋年糕','王子麵','白米'],蛋餅:['蛋餅粉','蛋','起士絲','醬油膏']};
 function migrate(){
   if(cfg.has('_v2')&&!cfg.has('_v4')){push(setCfg('_v4','4'),...groups('meal').filter(g=>MENU[short(g)]&&![...cfg.values()].some(c=>c.group==='_d'&&c.name===g)).map(g=>add('_d-'+hash(g),{tab:'meal',group:'_d',name:g,qty:'',note:MENU[short(g)].join('\n'),done:false,order:0})));return}
+  if(cfg.has('_v4')&&!cfg.has('_v5')){
+    const ops=[setCfg('_v5','5')],B=new Map();
+    for(const c of cfg.values()){
+      if(c.group!=='_d')continue;
+      const has=items.filter(x=>x.tab==='meal'&&x.group===c.name),put1=(n,who,o)=>{
+        n=n==='咖哩'?'咖哩飯':n;const id='_r-'+hash(n);if(!B.has(id))B.set(id,{name:n,ing:new Map()});
+        for(const w of FOOD[n]||[]){const x=has.find(x=>key(x.name)===w);if(x&&!B.get(id).ing.has(w))B.get(id).ing.set(w,n==='蛋餅'&&w==='蛋'?'約 2 顆':x.qty||'')}
+        ops.push(add('_s-'+hash(c.name+who+n),{tab:'meal',group:'_s',name:c.name,qty:who,note:id,done:false,order:o}));
+      };
+      let o=1,pot=false;(c.note||'').split('\n').forEach((t,i)=>{for(const w of t.split(/[、＋+]/)){const n=(w.match(/[（(](.+)[）)]/)?.[1]||w).trim();if(n){put1(n,['大人','小孩',''][i]||'',o++);if(/^(麻辣火鍋|牛奶鍋)$/.test(n))pot=true}}});
+      if(pot)put1('火鍋料','',o);
+    }
+    let i=1;for(const[id,d]of B)ops.push(add(id,{tab:'meal',group:'_r',name:d.name,...(enc([...d.ing])||{note:'',qty:''}),done:false,order:i++}));
+    push(...ops);return;
+  }
   if(cfg.has('_v2'))return;
   const ops=[setCfg('_v2','2')];
   (info.own||[]).forEach((n,i)=>ops.push(G('_g-own'+i,'own',n,i+1)));
@@ -265,10 +293,16 @@ const colName=g=>{const n=short(g);return n.length===3?esc(n[0])+'<br>'+esc(n.sl
 const wide=(n,first,w)=>first+n*w>Math.min(innerWidth,860)-32;
 function chips(gs,sel){return `<div class="jump"><button data-v="-1" aria-pressed="${sel===null}">總表</button>${gs.map((g,i)=>`<button data-v="${i}" aria-pressed="${sel===g}">${esc(short(g))}</button>`).join('')}</div>`}
 const li=x=>`<li class="${x.done?'on':''}"><label><input type="checkbox" id="c-${esc(x.id)}" data-c="${esc(x.id)}" ${x.done?'checked':''}><span><b>${esc(x.name)}</b>${x.qty?`<i>${esc(x.qty)}</i>`:''}${x.note?`<em>${esc(x.note)}</em>`:''}</span></label><button data-e="${esc(x.id)}" aria-label="修改 ${esc(x.name)}">修改</button></li>`;
-const dish=g=>{const c=[...cfg.values()].find(c=>c.group==='_d'&&c.name===g);if(c)return (c.note||'').split('\n');return['','',g.split(/[：:]/).slice(1).join('：')]};
+const enc=a=>{const t=a.map(([n,q])=>q?n+'|'+q:n).join('\n');return t.length>400?null:{note:t.slice(0,200),qty:t.slice(200)}};
+const dishes=()=>new Map([...cfg.values()].filter(c=>c.group==='_r').map(c=>[c.id,{name:c.name,ing:((c.note||'')+(c.qty||'')).split('\n').filter(Boolean).map(l=>{const p=l.split('|');return[p[0],p[1]||'']})}]));
+const slots=()=>[...cfg.values()].filter(c=>c.group==='_s').sort((a,b)=>a.order-b.order).map(c=>({id:c.id,g:c.name,who:c.qty||'',dish:c.note}));
+const dish=g=>{
+  if(!cfg.has('_v5')){const c=[...cfg.values()].find(c=>c.group==='_d'&&c.name===g);return c?(c.note||'').split('\n'):['','','']}
+  const D=dishes(),S=slots().filter(s=>s.g===g&&D.has(s.dish));return ['大人','小孩',''].map(w=>S.filter(s=>s.who===w).map(s=>D.get(s.dish).name).join('、'));
+};
 let menuOpen=store.get('menu',true),menuG='';
 function menuRows(gs){return gs.map(g=>{const d=dish(g);return `<button data-dish="${esc(g)}" aria-label="改${esc(short(g))}的菜單"><b>${esc(short(g))}</b><span>${['大人','小孩',''].map((n,i)=>d[i]?`<span>${n?`<i>${n}</i>`:d[0]||d[1]?'<i>一起</i>':''}${esc(d[i])}</span>`:'').join('')||'<em>還沒寫，點一下填</em>'}</span></button>`}).join('')}
-const menuBox=gs=>gs.length?`<details class="menu" ${menuOpen?'open':''}><summary>菜單</summary>${menuRows(gs)}</details>`:'';
+const menuBox=gs=>gs.length?`<details class="menu" ${menuOpen?'open':''}><summary>菜單</summary>${menuRows(gs)}<button class="lib" data-lib="1">我的菜色</button></details>`:'';
 const clr=g=>g===NONE&&items.some(x=>x.tab===tab&&x.group===NONE)?'<button class="clr" data-clear="1">全部刪除</button>':'';
 const leftText=(n,all,u)=>n?`還有 ${n} ${u||'項'}`:all?'完成':'還沒有項目';
 
@@ -406,7 +440,7 @@ function setView(g){views={...views,[tab]:g};store.set('views',views);render();c
 $('list').onclick=e=>{
   if(e.target.closest('#sw')){const t=sw;closeSw();wipe(t.ids,t.name);return}
   const b=e.target.closest('button');if(!b||!ready())return;const d=b.dataset,gs=groups(tab);
-  if(d.clear)askClear();else if(d.dish)openM(d.dish);else if(d.e)open(d.e);else if(d.k)openF(d.k,'meal');else if(d.w)openF(d.w,'own');else if(d.newfood)openF(null,'meal');else if(d.newown)openF(null,'own');else if(d.v)setView(d.v==='-1'?null:gs[d.v]);else if(d.m)setView(d.m);else if(d.cat){openC.set(d.cat,b.getAttribute('aria-expanded')!=='true');render()}else if(d.p){const g=gs[d.p];openP.has(g)?openP.delete(g):openP.add(g);render()}else if(d.g)open(null,gs[d.g]);else if(d.h)openG(gs[d.h]);else if(b.id==='newg')openG(null);
+  if(d.clear)askClear();else if(d.dish)openM(d.dish);else if(d.lib)openL();else if(d.e)open(d.e);else if(d.k)openF(d.k,'meal');else if(d.w)openF(d.w,'own');else if(d.newfood)openF(null,'meal');else if(d.newown)openF(null,'own');else if(d.v)setView(d.v==='-1'?null:gs[d.v]);else if(d.m)setView(d.m);else if(d.cat){openC.set(d.cat,b.getAttribute('aria-expanded')!=='true');render()}else if(d.p){const g=gs[d.p];openP.has(g)?openP.delete(g):openP.add(g);render()}else if(d.g)open(null,gs[d.g]);else if(d.h)openG(gs[d.h]);else if(b.id==='newg')openG(null);
 };
 $('list').onchange=e=>{
   const c=e.target.dataset.c,s=e.target.dataset.ids,done=e.target.checked;if(!ready()){render();return}
@@ -489,11 +523,106 @@ $('fdel').onclick=()=>{
 
 // ---- 菜單 ----
 $('list').addEventListener('toggle',e=>{if(e.target.matches?.('details.menu')&&e.target.open!==menuOpen){menuOpen=e.target.open;store.set('menu',menuOpen)}},true);
-function openM(g){menuG=g;$('mh').textContent='改菜單：'+short(g);const d=dish(g);[0,1,2].forEach(i=>$('m'+i).value=d[i]||'');$('md').showModal()}
-$('mf').onsubmit=e=>{
-  e.preventDefault();const n=[0,1,2].map(i=>$('m'+i).value.trim()).join('\n'),g=menuG,c=[...cfg.values()].find(c=>c.group==='_d'&&c.name===g),id=c?c.id:'_d-'+hash(g);
-  $('md').close();if(n===dish(g).join('\n'))return;
-  push(add(id,{tab:'meal',group:'_d',name:g,qty:'',note:n,done:false,order:0}));toast('已改菜單',()=>push(c?add(id,raw(c)):del(id)));
+// 一次改好，按復原可以全部還原
+function pushU(ops,text){
+  const seen=new Set(),back=[];
+  for(const o of ops){if(seen.has(o.id))continue;seen.add(o.id);const x=items.find(x=>x.id===o.id)||cfg.get(o.id);back.push(x?add(o.id,raw(x)):del(o.id))}
+  push(...ops);toast(text,()=>push(...back));
+}
+const mix=qs=>{const a=qs.filter(Boolean);if(a.length<2)return a[0]||'';const n=a.map(num);return n.every(x=>x&&x.u===n[0].u)?sum(a):[...new Set(a)].join('＋')};
+// 比較改之前和改之後，每一餐的食材差在哪裡
+function plan(S0,S1,D0,D1){
+  const P={adds:[],dels:[],chg:[]};
+  const need=(S,D,g)=>{const m=new Map();for(const s of S)if(s.g===g)for(const[n,q]of D.get(s.dish)?.ing||[]){const k=key(n)||n;if(!m.has(k))m.set(k,{name:n,qs:[]});m.get(k).qs.push(q)}return m};
+  for(const g of new Set([...S0,...S1].map(s=>s.g))){
+    const a=need(S0,D0,g),b=need(S1,D1,g);
+    for(const k of new Set([...a.keys(),...b.keys()])){
+      const xs=items.filter(x=>x.tab==='meal'&&x.group===g&&(key(x.name)||x.name)===k),x=xs[0],A=a.get(k),B=b.get(k);
+      if(!A){const q=mix(B.qs);if(!x)P.adds.push({g,k,name:B.name,qty:q});else if(num(x.qty)&&num(q)&&num(x.qty).u===num(q).u)P.chg.push({x,qty:sum([x.qty,q])});continue}
+      if(!x)continue;
+      if(!B){P.dels.push(...xs);continue}
+      const p=mix(A.qs),q=mix(B.qs);if(p===q)continue;
+      if((x.qty||'')===p){P.chg.push({x,qty:q});continue}
+      const n=num(x.qty),m=num(p)||{n:0},t=num(q)||{n:0},u=n&&[m,t].every(z=>!z.u||z.u===n.u),v=u?n.n-m.n+t.n:0;
+      if(v>0)P.chg.push({x,qty:sum([(n.ab||m.ab||t.ab?'約 ':'')+(v===.5?'半':+v.toFixed(2))+' '+n.u])});
+    }
+  }
+  return P;
+}
+let pend=null;
+// 先給她看會怎麼變，再存
+function review(base,P,text,done){
+  if(!P.adds.length&&!P.dels.length&&!P.chg.length){done();if(base.length)pushU(base,text);return}
+  const by=new Map();for(const a of P.adds){if(!by.has(a.k))by.set(a.k,{k:a.k,name:a.name,qs:[],gs:[]});const o=by.get(a.k);o.qs.push(a.qty);o.gs.push(short(a.g))}
+  const A=[...by.values()].map(o=>({...o,qty:mix(o.qs),has:items.some(x=>x.tab==='shop'&&key(x.name)===o.k)}));
+  const gone=new Set(P.dels.map(x=>x.id)),left=k=>items.some(x=>x.tab==='meal'&&!gone.has(x.id)&&key(x.name)===k)||P.adds.some(a=>a.k===k);
+  const shop=items.filter(x=>x.tab==='shop'&&!x.done&&P.dels.some(d=>key(d.name)===key(x.name))&&!left(key(x.name))),sg=groups('shop');
+  let h='';
+  if(A.length)h+='<h3>會加進來</h3><p>家裡沒有的打勾，會一起加到採買。</p>'+A.map((o,i)=>o.has?`<div class="v">${esc(o.name)} ${esc(o.qty)}（採買裡已經有）</div>`:`<label><input type="checkbox" id="va-${i}">${esc(o.name)} ${esc(o.qty)}<em>${esc(o.gs.join('、'))}</em></label>`).join('')+(A.some(o=>!o.has)?`<label class="lb" style="display:block">放在採買的哪一類<select id="vs">${(sg.length?sg:['要買的']).map(g=>`<option value="${esc(g)}">${esc(g)}</option>`).join('')}</select></label>`:'');
+  if(P.dels.length)h+='<h3>會拿掉</h3><p>已經備齊的先幫你留著，要拿掉再打勾。</p>'+P.dels.map((x,i)=>`<label><input type="checkbox" id="vx-${i}" ${x.done?'':'checked'}>${esc(x.name)} ${esc(x.qty)}<em>${esc(short(x.group))}${x.done?'，已備齊':''}</em></label>`).join('');
+  if(shop.length)h+=`<label><input type="checkbox" id="vb" checked>採買裡的也拿掉：${esc(shop.map(x=>x.name).join('、'))}</label>`;
+  if(P.chg.length)h+='<h3>數量會變</h3>'+P.chg.map(c=>`<div class="v">${esc(short(c.x.group))}的${esc(c.x.name)}：${esc(c.x.qty||'沒寫')} → ${esc(c.qty||'沒寫')}</div>`).join('');
+  $('vl').innerHTML=h;pend={base,P,A,shop,text,done};$('vd').showModal();$('vd').scrollTop=0;
+}
+$('vgo').onclick=()=>{
+  const{base,P,A,shop,text,done}=pend,now=Date.now(),ops=[...base],cut=new Set();
+  P.adds.forEach((a,i)=>ops.push(add(uid('n')+i,{tab:'meal',group:a.g,name:a.name,qty:a.qty,note:'',done:false,order:now+i})));
+  P.chg.forEach(c=>ops.push(put(c.x.id,{qty:c.qty})));
+  P.dels.forEach((x,i)=>{if($('vx-'+i).checked){ops.push(del(x.id));cut.add(key(x.name))}});
+  A.forEach((o,i)=>{if($('va-'+i)?.checked)ops.push(add(uid('n')+'s'+i,{tab:'shop',group:$('vs').value,name:o.name,qty:o.qty,note:o.gs.join('、')+'用',done:false,order:now+i}))});
+  if($('vb')?.checked)shop.forEach(x=>{if(cut.has(key(x.name)))ops.push(del(x.id))});
+  $('vd').close();done();pushU(ops,text);
+};
+
+let draft=[],after=null;
+function openM(g){
+  if(!cfg.has('_v5')){toast('菜單正在整理，請過幾秒再試');return}
+  const D=dishes();menuG=g;draft=slots().filter(s=>s.g===g&&D.has(s.dish));$('mh').textContent='改菜單：'+short(g);drawM();$('md').showModal();
+}
+function drawM(){
+  const D=dishes();
+  $('ml').innerHTML=draft.map((s,i)=>`<div class="dr"><b>${esc(D.get(s.dish)?.name)}</b><select data-who="${i}" id="mw-${i}" aria-label="給誰吃">${[['','一起'],['大人','大人'],['小孩','小孩']].map(([v,n])=>`<option value="${v}" ${s.who===v?'selected':''}>${n}</option>`).join('')}</select><button type="button" data-rm="${i}" aria-label="拿掉 ${esc(D.get(s.dish)?.name)}">拿掉</button></div>`).join('')||'<p>這一餐還沒有菜。</p>';
+  $('mp').innerHTML='<option value="">從我的菜色挑…</option>'+[...D].filter(([id])=>!draft.some(s=>s.dish===id)).map(([id,d])=>`<option value="${esc(id)}">${esc(d.name)}</option>`).join('');
+}
+$('ml').onclick=e=>{const i=e.target.dataset?.rm;if(i!==undefined){draft.splice(i,1);drawM()}};
+$('ml').onchange=e=>{const i=e.target.dataset?.who;if(i!==undefined)draft[i]={...draft[i],who:e.target.value}};
+$('mp').onchange=()=>{if($('mp').value){draft.push({id:null,g:menuG,who:'',dish:$('mp').value});drawM()}};
+$('mn').onclick=()=>openR(null,id=>{draft.push({id:null,g:menuG,who:'',dish:id});drawM()});
+$('ms').onclick=()=>{
+  const S=slots(),old=S.filter(s=>s.g===menuG),D=dishes(),ops=[],now=Date.now();
+  const nx=draft.map((s,i)=>({...s,id:s.id||uid('_s-')+i}));
+  for(const o of old)if(!nx.some(s=>s.id===o.id))ops.push(del(o.id));
+  nx.forEach((s,i)=>{const o=old.find(o=>o.id===s.id);if(!o)ops.push(add(s.id,{tab:'meal',group:'_s',name:menuG,qty:s.who,note:s.dish,done:false,order:now+i}));else if(o.who!==s.who)ops.push(put(s.id,{qty:s.who}))});
+  if(!ops.length){$('md').close();return}
+  review(ops,plan(S,[...S.filter(s=>s.g!==menuG),...nx],D,D),'已改菜單',()=>$('md').close());
+};
+function openL(){
+  const D=dishes(),S=slots();
+  $('ll').innerHTML=[...D].map(([id,d])=>`<button type="button" data-d="${esc(id)}"><b>${esc(d.name)}</b><span>${esc(d.ing.map(([n,q])=>n+(q?' '+q:'')).join('、')||'還沒填食材')}</span><span>${esc([...new Set(S.filter(s=>s.dish===id).map(s=>short(s.g)))].join('、')||'這次沒用到')}</span></button>`).join('')||'<p>還沒有菜色。</p>';
+  if(!$('ld').open)$('ld').showModal();
+}
+$('ll').onclick=e=>{const b=e.target.closest('[data-d]');if(b)openR(b.dataset.d,openL)};
+$('ln').onclick=()=>openR(null,openL);
+let rid2=null;
+const irow=(n='',q='')=>`<div class="ir"><input class="in" value="${esc(n)}" maxlength="30" placeholder="食材" aria-label="食材名稱" autocomplete="off"><input class="iq" value="${esc(q)}" maxlength="20" placeholder="數量" aria-label="數量" autocomplete="off"><button type="button" data-ir="1" aria-label="拿掉這一格">拿掉</button></div>`;
+function openR(id,cb){
+  rid2=id;after=cb;const d=id?dishes().get(id):null;$('rh').textContent=d?'改菜色':'新的菜';$('r1').value=d?.name||'';$('rp').textContent='';
+  $('rl').innerHTML=(d?.ing||[]).map(([n,q])=>irow(n,q)).join('')+irow()+(d?'':irow()+irow());$('rdel').hidden=!d;$('rd').showModal();if(!d)$('r1').focus();
+}
+$('rl').onclick=e=>{if(e.target.dataset?.ir){e.target.parentElement.remove();if(!$('rl').children.length)$('rl').innerHTML=irow()}};
+$('rl').oninput=()=>{const l=$('rl').lastElementChild;if(l&&l.querySelector('.in').value.trim())l.insertAdjacentHTML('afterend',irow())};
+$('rf').onsubmit=e=>{
+  e.preventDefault();const name=$('r1').value.trim();if(!name)return;const D=dishes();
+  if([...D].some(([i,d])=>i!==rid2&&d.name===name)){$('rp').textContent='已經有這道菜了，換一個名稱。';return}
+  const m=new Map();for(const w of $('rl').children){const n=w.querySelector('.in').value.replace(/[|\n]/g,'').trim(),q=w.querySelector('.iq').value.replace(/[|\n]/g,'').trim();if(n&&!m.has(key(n)||n))m.set(key(n)||n,[n,q])}
+  const ing=[...m.values()],c=enc(ing);if(!c){$('rp').textContent='食材太多了，請分成兩道菜。';return}
+  const id=rid2||uid('_r-'),D1=new Map(D);D1.set(id,{name,ing});
+  const ops=[rid2?put(id,{name,...c}):add(id,{tab:'meal',group:'_r',name,...c,done:false,order:Date.now()})],S=slots(),cb=after;
+  review(ops,plan(S,S,D,D1),rid2?'已改菜色':'已新增菜色',()=>{$('rd').close();setTimeout(()=>cb?.(id))});
+};
+$('rdel').onclick=()=>{
+  const id=rid2,D=dishes(),S=slots(),cb=after;
+  review([del(id),...S.filter(s=>s.dish===id).map(s=>del(s.id))],plan(S,S.filter(s=>s.dish!==id),D,D),'已刪除菜色',()=>{$('rd').close();setTimeout(()=>cb?.(id))});
 };
 
 // ---- 往左滑刪除 ----
@@ -563,8 +692,8 @@ $('gf').onsubmit=e=>{
   e.preventDefault();const n=$('gn').value.trim();if(!n)return;
   if(n===curG){$('gd').close();return}
   if(groups(tab).includes(n)){$('gp').textContent='這一頁已經有這個標題了，換一個名稱。';return}
-  if(curG===null){push(G(uid('_g-'),tab,n,Date.now()));$('gd').close();toast('已新增標題');return}
-  const o=curG,t=tab,sw=(a,b)=>[...[...cfg.values()].filter(c=>(c.group==='_g'||c.group==='_d')&&c.tab===t&&c.name===a).map(c=>put(c.id,{name:b})),...items.filter(x=>x.tab===t&&x.group===a).map(x=>put(x.id,{group:b}))];
+  if(curG===null){push(G(uid('_g-'),tab,n,Date.now()));$('gd').close();if(tab==='meal')openM(n);else toast('已新增標題');return}
+  const o=curG,t=tab,sw=(a,b)=>[...[...cfg.values()].filter(c=>(c.group==='_g'||c.group==='_d'||c.group==='_s')&&c.tab===t&&c.name===a).map(c=>put(c.id,{name:b})),...items.filter(x=>x.tab===t&&x.group===a).map(x=>put(x.id,{group:b}))];
   if(views[t]===o){views={...views,[t]:n};store.set('views',views)}if(openP.delete(o))openP.add(n);push(...sw(o,n));$('gd').close();toast('已改標題',()=>push(...sw(n,o)));
 };
 function move(by){
@@ -576,7 +705,7 @@ function move(by){
 }
 $('up').onclick=()=>move(-1);$('down').onclick=()=>move(1);
 $('gdel').onclick=()=>{
-  const g=curG,t=tab,xs=items.filter(x=>x.tab===t&&x.group===g),cs=[...cfg.values()].filter(c=>c.group==='_g'&&c.tab===t&&c.name===g);
+  const g=curG,t=tab,xs=items.filter(x=>x.tab===t&&x.group===g),cs=[...cfg.values()].filter(c=>(c.group==='_g'||c.group==='_s')&&c.tab===t&&c.name===g);
   $('gd').close();push(...cs.map(c=>del(c.id)),...xs.map(x=>put(x.id,{group:NONE})));
   toast('已刪除標題「'+g+'」',()=>push(...cs.map(c=>add(c.id,raw(c))),...xs.map(x=>put(x.id,{group:g}))));
 };

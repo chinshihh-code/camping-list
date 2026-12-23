@@ -1,5 +1,5 @@
 // 沒有網路時也能打開清單
-const C='camp-3',F=['./','index.html','manifest.webmanifest','icon.png','scene.svg'];
+const C='camp-4',F=['./','index.html','manifest.webmanifest','icon.png','scene.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
