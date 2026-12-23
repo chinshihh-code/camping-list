@@ -25,11 +25,11 @@ button{cursor:pointer;min-height:44px;border:0;background:none}
 </head>
 <body>
 <style>
-header{position:relative;height:clamp(330px,34vw,440px);background:#0d1838 url(scene.svg) 50% 100%/cover no-repeat;color:#fff;text-align:center;padding:22px 60px 0}
-h1{font-size:clamp(28px,8vw,40px);font-weight:900;line-height:1.15;margin:0 0 6px}
-header p{margin:0;font-weight:500;color:#e6e9fa}
-#set{position:absolute;top:14px;right:14px;min-height:44px;padding:0 14px;border-radius:99px;background:#0d183899;color:#fff;font-size:15px;font-weight:700}
-@media(max-width:520px){header{padding:64px 16px 0;height:390px}}
+header{position:relative;height:132px;background:#0d1838 url(scene.svg) no-repeat;background-size:657px auto;background-position:min(0px,calc(100vw - 398px)) 100%;color:#fff;padding:0 16px;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:27px;font-weight:900;line-height:1.15;margin:0 0 5px;max-width:calc(100% - 90px);text-shadow:0 1px 8px #0d1838}
+header p{margin:0;font-weight:500;font-size:14px;line-height:1.35;max-width:235px;text-wrap:balance;word-break:keep-all;color:#eef0fb;text-shadow:0 1px 6px #0d1838,0 0 3px #0d1838}
+#set{position:absolute;top:8px;right:8px;min-height:44px;padding:0 14px;border-radius:99px;background:#0d1838b0;color:#fff;font-size:15px;font-weight:700}
+@media(min-width:640px){header{height:160px;background-size:cover;background-position:50% 88%;padding-inline:max(16px,calc(50vw - 414px))}h1{font-size:34px}header p{font-size:16px;max-width:300px}}
 </style>
 <header><h1 id="ttl">露營準備清單</h1><p id="sub">準備出發囉</p><button id="set">設定</button>
 </header>
@@ -92,6 +92,15 @@ h2 .t{flex:1;overflow-wrap:anywhere}h2 button{flex:none;font-size:15px;font-weig
 .box .big u{display:block;height:7px;border-radius:9px;background:var(--line);margin-top:9px;overflow:hidden}.box .big u::before{content:"";display:block;height:100%;width:var(--p);background:var(--good)}
 .box .fin .big b{color:var(--soft)}.box .fin .big span{color:var(--good)}.box .openb{grid-column:1/-1}.box .in{padding:0 16px 6px;border-top:2px dashed var(--tent)}.box .openb .big{min-height:0}
 @media(min-width:700px){.box{grid-template-columns:repeat(3,minmax(0,1fr))}.sh{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#list li,.mx:not(.wide) tbody td,.sh div{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+#list li>*,.mx tbody td,.sh div>*{transition:transform .18s}.drag>*{transition:none!important}
+#list{position:relative}#list li{overflow:hidden}.mx:not(.wide){overflow:clip}#sw{position:absolute;z-index:2;overflow:hidden;background:#c3202b;color:#fff;font-weight:700;padding:0;line-height:1.2;white-space:nowrap;min-height:0;text-align:center}
+#sw small{display:block;font-size:13px;font-weight:500}.sh div{overflow:hidden}
+.th{display:none}@media(any-pointer:coarse){.th{display:inline}}
+.menu{padding:0;overflow:hidden}.menu summary{padding:12px 16px;font-weight:900;font-size:18px;cursor:pointer;min-height:44px}
+.menu button{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;width:100%;text-align:left;border-top:1px solid var(--line);padding:9px 16px;line-height:1.45;align-items:start}.menu button>b{font-weight:900;color:var(--btn);overflow-wrap:anywhere}
+.menu span span{display:block}.menu i{font-style:normal;font-size:13px;font-weight:700;background:var(--fill);border-radius:6px;padding:1px 6px;margin-right:7px}.menu em{font-style:normal;color:var(--soft)}
+.clr{color:var(--red)!important}
 .jump button[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}
 .view li{font-size:18px}.view li label{padding:14px 0}.view li input{width:30px;height:30px}.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.jump button{border:1px solid var(--soft);border-radius:99px;padding:0 14px;font-weight:700;font-size:15px}
 #newg{width:100%;border:2px dashed var(--soft);border-radius:20px;font-weight:700;color:var(--btn);min-height:54px}
@@ -112,7 +121,7 @@ dialog input,dialog select{display:block;width:100%;height:46px;border:1px solid
 .acts{display:flex;gap:8px;margin-top:20px}.acts #del{margin-right:auto;color:light-dark(#b3141d,#ff9a9a);font-weight:700;padding:0 8px}
 .acts #cancel{padding:0 12px}
 #toast{position:fixed;left:16px;right:16px;bottom:18px;max-width:460px;margin:auto;background:var(--night);color:#fff;border:1px solid #8d5a4a;border-radius:10px;padding:6px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;z-index:9}
-#toast button{color:#ffc27d;font-weight:700}
+#toast button{flex:none;white-space:nowrap;color:#ffc27d;font-weight:700}
 .row{display:flex;gap:10px;align-items:center;margin-top:8px}.row input[type=text]{margin:0;flex:1}.row label{display:flex;align-items:center;gap:6px;margin:0;white-space:nowrap}
 dialog .row input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--btn)}
 .mr{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
@@ -128,6 +137,11 @@ dialog h3{font-size:17px;margin:22px 0 2px}dialog p{margin:6px 0;color:var(--sof
 <div class="row" id="mv"><button type="button" class="line" id="up">往上移</button><button type="button" class="line" id="down">往下移</button></div>
 <p id="gp" role="status"></p>
 <div class="acts"><button type="button" class="del" id="gdel">刪除標題</button><button type="button" data-x="gd" style="padding:0 12px">取消</button><button class="main">儲存</button></div></form></dialog>
+<dialog id="md" aria-labelledby="mh"><form id="mf"><h2 id="mh">改菜單</h2>
+<label>大人<input id="m0" maxlength="60" placeholder="和小孩不同才填" autocomplete="off"></label><label>小孩<input id="m1" maxlength="60" placeholder="和大人不同才填" autocomplete="off"></label><label>一起吃<input id="m2" maxlength="70" autocomplete="off"></label>
+<div class="acts"><button type="button" data-x="md" style="padding:0 12px">取消</button><button class="main">儲存</button></div></form></dialog>
+<dialog id="cd" aria-labelledby="ch"><h2 id="ch">刪除全部未分類？</h2><p id="cp"></p>
+<div class="acts"><button type="button" data-x="cd" style="padding:0 12px">取消</button><button type="button" class="main" id="cgo" style="background:#c3202b;color:#fff">全部刪除</button></div></dialog>
 <dialog id="fd" aria-labelledby="fh"><form id="ff"><h2 id="fh">新增食材</h2>
 <label>食材名稱<input id="f1" required maxlength="60" autocomplete="off"></label>
 <h3 id="f6">哪幾餐要用</h3><div id="fr"></div>
@@ -174,7 +188,7 @@ const NEW='__new__',NONE='未分類',ANY='不指定餐';
 const last=n=>n===NONE?2:n===ANY?1:0;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('camp-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('camp-'+k,JSON.stringify(v))}catch{}}};
 let base=store.get('base',null),queue=store.get('queue',[]),token=store.get('token',''),info=store.get('info',{}),ver=store.get('ver',1);
-let busy=false,items=[],cfg=new Map(),loaded=false,tab=store.get('tab','shop'),edit=null,undoFn=null,tm=0,curG=null;
+let busy=false,items=[],cfg=new Map(),loaded=false,tab=store.get('tab','shop'),edit=null,undoFn=null,tm=0,curG=null,sw=null,drag=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const msg=t=>{$('msg').textContent=t||'';$('msg').hidden=!t};
@@ -207,7 +221,9 @@ const setCfg=(id,name,done)=>add(id,{tab:id.startsWith('_t-')?id.slice(3):'shop'
 
 // ---- 食材：拆成一項一樣，總表自動加總 ----
 function cut(n){const m=n.match(/^(.+?)\s*(半[顆個條包]|\d+(?:\.\d+)?\s*[^\d\s]{1,3})$/);return m?[m[1],m[2]]:[n,'']}
+const MENU={五晚:['酸菜魚','咖哩','炒水蓮、牛排和杏鮑菇、塩昆布高麗菜'],六早:['','','可頌／蛋／火腿／生菜／蝦仁'],六午:['','','咖哩飯＋韓式年糕（泡菜豬肉玫瑰年糕）'],六下午:['','','烤香腸、奶油馬鈴薯'],六晚:['麻辣火鍋','牛奶鍋',''],日早:['','','可頌／蛋／火腿／生菜／蝦仁、蛋餅']};
 function migrate(){
+  if(cfg.has('_v2')&&!cfg.has('_v4')){push(setCfg('_v4','4'),...groups('meal').filter(g=>MENU[short(g)]&&![...cfg.values()].some(c=>c.group==='_d'&&c.name===g)).map(g=>add('_d-'+hash(g),{tab:'meal',group:'_d',name:g,qty:'',note:MENU[short(g)].join('\n'),done:false,order:0})));return}
   if(cfg.has('_v2'))return;
   const ops=[setCfg('_v2','2')];
   (info.own||[]).forEach((n,i)=>ops.push(G('_g-own'+i,'own',n,i+1)));
@@ -249,12 +265,18 @@ const colName=g=>{const n=short(g);return n.length===3?esc(n[0])+'<br>'+esc(n.sl
 const wide=(n,first,w)=>first+n*w>Math.min(innerWidth,860)-32;
 function chips(gs,sel){return `<div class="jump"><button data-v="-1" aria-pressed="${sel===null}">總表</button>${gs.map((g,i)=>`<button data-v="${i}" aria-pressed="${sel===g}">${esc(short(g))}</button>`).join('')}</div>`}
 const li=x=>`<li class="${x.done?'on':''}"><label><input type="checkbox" id="c-${esc(x.id)}" data-c="${esc(x.id)}" ${x.done?'checked':''}><span><b>${esc(x.name)}</b>${x.qty?`<i>${esc(x.qty)}</i>`:''}${x.note?`<em>${esc(x.note)}</em>`:''}</span></label><button data-e="${esc(x.id)}" aria-label="修改 ${esc(x.name)}">修改</button></li>`;
+const dish=g=>{const c=[...cfg.values()].find(c=>c.group==='_d'&&c.name===g);if(c)return (c.note||'').split('\n');return['','',g.split(/[：:]/).slice(1).join('：')]};
+let menuOpen=store.get('menu',true),menuG='';
+function menuRows(gs){return gs.map(g=>{const d=dish(g);return `<button data-dish="${esc(g)}" aria-label="改${esc(short(g))}的菜單"><b>${esc(short(g))}</b><span>${['大人','小孩',''].map((n,i)=>d[i]?`<span>${n?`<i>${n}</i>`:d[0]||d[1]?'<i>一起</i>':''}${esc(d[i])}</span>`:'').join('')||'<em>還沒寫，點一下填</em>'}</span></button>`}).join('')}
+const menuBox=gs=>gs.length?`<details class="menu" ${menuOpen?'open':''}><summary>菜單</summary>${menuRows(gs)}</details>`:'';
+const clr=g=>g===NONE&&items.some(x=>x.tab===tab&&x.group===NONE)?'<button class="clr" data-clear="1">全部刪除</button>':'';
 const leftText=(n,all,u)=>n?`還有 ${n} ${u||'項'}`:all?'完成':'還沒有項目';
 
 function foodTable(f,todo){
   const ms=groups('meal').filter(g=>g!==ANY&&g!==NONE),all=totals(),left=all.filter(t=>t.xs.some(x=>!x.done)).length;
-  let h=`<p class="say ${left?'':'ok'}">${left?`食材還差 <b>${left}</b> 樣，共 ${all.length} 樣`:all.length?'食材都備齊了':'還沒有食材'}</p><p class="hint">點餐名只看那一餐，點食材可以修改。</p>`;
+  let h=`<p class="say ${left?'':'ok'}">${left?`食材還差 <b>${left}</b> 樣，共 ${all.length} 樣`:all.length?'食材都備齊了':'還沒有食材'}</p><p class="hint">點餐名只看那一餐，點食材可以修改。<span class="th">往左滑可以刪除。</span></p>`;
   const W=wide(ms.length,140,34);
+  if(!f&&!todo)h=`<section style="padding:0">${menuBox(ms)}</section>`+h;
   h+=`<section class="mx ${W?'wide':''}"><table ${W?`style="width:${140+ms.length*44}px"`:''}><colgroup><col style="width:44px"><col>${ms.map(()=>`<col style="width:${innerWidth>700?64:W?44:34}px">`).join('')}</colgroup><thead><tr><th><span style="display:block;padding-bottom:16px">備齊</span></th><th></th>${ms.map(g=>`<th><button data-m="${esc(g)}" aria-label="只看${esc(short(g))}">${colName(g)}</button></th>`).join('')}</tr></thead><tbody>`;
   for(const c of CATS){
     const a=all.filter(t=>catOf(t.name)===c);if(!a.length)continue;
@@ -265,12 +287,12 @@ function foodTable(f,todo){
     if(op)h+=show.map(t=>{const out=t.xs.filter(x=>x.group===ANY||x.group===NONE);
       return `<tr class="${t.xs.every(x=>x.done)?'on':''}"><td><label>${tick(t.xs,t.name+'備齊')}</label></td><td class="n"><button data-k="${esc(t.name)}"><b>${esc(t.name)}</b>${t.qty?`<i>${esc(t.qty)}</i>`:''}${out.length?`<em>${esc(out[0].group)}</em>`:''}</button></td>${ms.map(g=>{const xs=t.xs.filter(x=>x.group===g);if(!xs.length)return'<td class="no">·</td>';const q=xs.map(x=>num(x.qty)).filter(Boolean);return `<td><span class="q">${q.length?(q.some(n=>n.ab)?'約':'')+(q.length===1&&q[0].n===.5?'半':+q.reduce((s,n)=>s+n.n,0).toFixed(2)):'●'}</span></td>`}).join('')}</tr>`}).join('');
   }
-  return h+'</tbody></table><button class="more" data-newfood="1" style="padding:0 14px">＋ 新增食材</button></section>';
+  return h+'</tbody></table><button class="more" data-newfood="1" style="padding:0 14px">＋ 新增食材</button></section>'+(items.some(x=>x.tab==='meal'&&x.group===NONE)?`<section><h2><b class="t">${NONE}</b><span>${items.filter(x=>x.tab==='meal'&&x.group===NONE).length} 項沒有指定餐</span>${clr(NONE)}</h2></section>`:'');
 }
 function ownTable(f,todo){
   const ps=people(),all=totals('own'),mine=items.filter(x=>x.tab==='own'),left=mine.filter(x=>!x.done);
   const il=left.filter(x=>impOf(x.name)).length;
-  let h=`<p class="say ${left.length?'':'ok'}">${left.length?`還差 <b>${left.length}</b> 項${il?`，重要的有 <b>${il}</b> 項`:'，重要的都帶了'}`:mine.length?'都帶齊了，可以出發':'還沒有物品'}</p><p class="hint">點名字只看那個人，點物品可以修改。</p>`;
+  let h=`<p class="say ${left.length?'':'ok'}">${left.length?`還差 <b>${left.length}</b> 項${il?`，重要的有 <b>${il}</b> 項`:'，重要的都帶了'}`:mine.length?'都帶齊了，可以出發':'還沒有物品'}</p><p class="hint">點名字只看那個人，點物品可以修改。<span class="th">往左滑可以刪除。</span></p>`;
   const ok=t=>(!todo||t.xs.some(x=>!x.done))&&(!f||[t.name,...t.xs.map(x=>x.note+x.group)].join(' ').toLowerCase().includes(f));
   const solo=t=>t.xs.every(x=>!ps.includes(x.group)),W=wide(ps.length,116,46);
   const A=all.filter(t=>impOf(t.name)),rest=all.filter(t=>!impOf(t.name)&&!solo(t)),each=t=>ps.every(p=>t.xs.some(x=>x.group===p));
@@ -284,7 +306,7 @@ function ownTable(f,todo){
   h+='</tbody></table><button class="more" data-newown="1" style="padding:0 14px">＋ 新增物品</button></section>';
   for(const g of groups('own').filter(g=>!ps.includes(g))){
     const a=mine.filter(x=>x.group===g&&!(impOf(x.name)&&solo(all.find(t=>t.name===x.name)))),show=a.filter(x=>ok({name:x.name,xs:[x]}));if(!show.length)continue;const n=a.filter(x=>!x.done).length;
-    h+=`<section><h2><b class="t">${esc(g)}</b><span>${leftText(n,a.length)}</span></h2><div class="sh">${show.map(x=>`<div class="${x.done?'on':''}">${tick([x],x.name)}<button data-w="${esc(x.name)}">${esc(x.name)}${x.qty?' '+esc(x.qty):''}</button></div>`).join('')}</div></section>`;
+    h+=`<section><h2><b class="t">${esc(g)}</b><span>${leftText(n,a.length)}</span>${clr(g)}</h2><div class="sh">${show.map(x=>`<div class="${x.done?'on':''}">${tick([x],x.name)}<button data-w="${esc(x.name)}">${esc(x.name)}${x.qty?' '+esc(x.qty):''}</button></div>`).join('')}</div></section>`;
   }
   return h;
 }
@@ -294,7 +316,7 @@ function packCards(gs,f,todo){
   gs.forEach((g,i)=>{
     const b=a.filter(x=>x.group===g),show=b.filter(x=>(!todo||!x.done)&&(!f||[x.name,x.note,x.qty,g].join(' ').toLowerCase().includes(f)));
     if(!show.length&&(f||todo))return;const n=b.filter(x=>!x.done).length,op=f||openP.has(g);
-    h+=`<section class="${op?'openb':''} ${b.length&&!n?'fin':''}"><button class="big" id="p-${i}" data-p="${i}" aria-expanded="${!!op}"><b>${esc(g)}</b><span>${n?`還差 ${n} 項`:b.length?'裝好了':'還沒有項目'}</span><u style="--p:${b.length?Math.round((b.length-n)/b.length*100):0}%"></u></button>${op?`<div class="in"><ul>${show.map(li).join('')}</ul><div style="display:flex;justify-content:space-between"><button class="more" data-g="${i}">＋ 加到這一箱</button><button class="more" data-h="${i}">改標題</button></div></div>`:''}</section>`;
+    h+=`<section class="${op?'openb':''} ${b.length&&!n?'fin':''}"><button class="big" id="p-${i}" data-p="${i}" aria-expanded="${!!op}"><b>${esc(g)}</b><span>${n?`還差 ${n} 項`:b.length?'裝好了':'還沒有項目'}</span><u style="--p:${b.length?Math.round((b.length-n)/b.length*100):0}%"></u></button>${op?`<div class="in"><ul>${show.map(li).join('')}</ul><div style="display:flex;justify-content:space-between"><button class="more" data-g="${i}">＋ 加到這一箱</button><button class="more" data-h="${i}">改標題</button>${g===NONE?'<button class="more clr" data-clear="1">全部刪除</button>':''}</div></div>`:''}</section>`;
   });
   return h+'</div>';
 }
@@ -307,20 +329,21 @@ function render(){
   const f=$('find').value.trim().toLowerCase(),todo=$('todo').checked,focus=document.activeElement?.id;
   const gs=groups(tab),mat=tab==='meal'||tab==='own',v=mat?cur():null;let h='';
   if(v!==null)h+=chips(gs,v);
+  if(tab==='meal'&&v!==null&&v!==ANY&&v!==NONE)h+=`<section class="menu">${menuRows([v])}</section>`;
   if(tab==='meal'&&v===null)h+=foodTable(f,todo);
   else if(tab==='own'&&v===null)h+=ownTable(f,todo);
   else if(tab==='pack')h+=packCards(gs,f,todo);
-  else gs.forEach((g,i)=>{
+  else{if(v===null&&gs.length)h+='<p class="hint th" style="margin:0 0 10px">往左滑可以刪除。</p>';gs.forEach((g,i)=>{
     if(v!==null&&g!==v)return;
     const all=items.filter(x=>x.tab===tab&&x.group===g);
     const show=all.filter(x=>(!todo||!x.done)&&(!f||[x.name,x.note,x.qty,g].join(' ').toLowerCase().includes(f)));
     if(!show.length&&(f||todo)&&v===null)return;
     const left=all.filter(x=>!x.done).length;
-    h+=`<section id="g-${i}" class="${v!==null?'view':''}"><h2><b class="t">${esc(g)}</b><span>${leftText(left,all.length)}</span><button data-h="${i}" aria-label="修改標題 ${esc(g)}">改標題</button></h2><ul>${show.map(li).join('')}</ul><button class="more" data-g="${i}">＋ 加到這一類</button></section>`;
-  });
-  if(!h)h=`<p>${f||todo?'沒有符合的項目。':'這一頁還沒有內容，先新增一個標題。'}</p>`;
+    h+=`<section id="g-${i}" class="${v!==null?'view':''}"><h2><b class="t">${esc(g)}</b><span>${leftText(left,all.length)}</span><button data-h="${i}" aria-label="修改標題 ${esc(g)}">改標題</button>${clr(g)}</h2><ul>${show.map(li).join('')}</ul><button class="more" data-g="${i}">＋ 加到這一類</button></section>`;
+  })}
+  if(!h||(f||todo)&&!h.includes('<section'))h=`<p>${f||todo?'沒有符合的項目。':'這一頁還沒有內容，先新增一個標題。'}</p>`;
   if(!f&&!todo&&v===null)h+=`<button id="newg">＋ ${{meal:'新增一餐',own:'新增一個人',pack:'新增一箱'}[tab]||'新增標題'}</button>`;
-  $('list').innerHTML=h;
+  sw=null;$('list').innerHTML=h;
   document.querySelectorAll('[data-half]').forEach(e=>e.indeterminate=true);
   if(/^(c-|m-|p-|tab-)/.test(focus||''))$(focus)?.focus({preventScroll:true});
 }
@@ -381,8 +404,9 @@ $('find').oninput=render;$('todo').onchange=render;
 $('add').onclick=()=>{if(!ready())return;(tab==='meal'||tab==='own')&&cur()===null?openF(null,tab):open(null,cur()??groups(tab)[0])};
 function setView(g){views={...views,[tab]:g};store.set('views',views);render();const n=document.querySelector('header').offsetHeight;if(scrollY>n)scrollTo(0,n)}
 $('list').onclick=e=>{
+  if(e.target.closest('#sw')){const t=sw;closeSw();wipe(t.ids,t.name);return}
   const b=e.target.closest('button');if(!b||!ready())return;const d=b.dataset,gs=groups(tab);
-  if(d.e)open(d.e);else if(d.k)openF(d.k,'meal');else if(d.w)openF(d.w,'own');else if(d.newfood)openF(null,'meal');else if(d.newown)openF(null,'own');else if(d.v)setView(d.v==='-1'?null:gs[d.v]);else if(d.m)setView(d.m);else if(d.cat){openC.set(d.cat,b.getAttribute('aria-expanded')!=='true');render()}else if(d.p){const g=gs[d.p];openP.has(g)?openP.delete(g):openP.add(g);render()}else if(d.g)open(null,gs[d.g]);else if(d.h)openG(gs[d.h]);else if(b.id==='newg')openG(null);
+  if(d.clear)askClear();else if(d.dish)openM(d.dish);else if(d.e)open(d.e);else if(d.k)openF(d.k,'meal');else if(d.w)openF(d.w,'own');else if(d.newfood)openF(null,'meal');else if(d.newown)openF(null,'own');else if(d.v)setView(d.v==='-1'?null:gs[d.v]);else if(d.m)setView(d.m);else if(d.cat){openC.set(d.cat,b.getAttribute('aria-expanded')!=='true');render()}else if(d.p){const g=gs[d.p];openP.has(g)?openP.delete(g):openP.add(g);render()}else if(d.g)open(null,gs[d.g]);else if(d.h)openG(gs[d.h]);else if(b.id==='newg')openG(null);
 };
 $('list').onchange=e=>{
   const c=e.target.dataset.c,s=e.target.dataset.ids,done=e.target.checked;if(!ready()){render();return}
@@ -463,6 +487,70 @@ $('fdel').onclick=()=>{
   toast('已刪除「'+t.name+'」',()=>push(...t.xs.map(x=>add(x.id,raw(x)))));
 };
 
+// ---- 菜單 ----
+$('list').addEventListener('toggle',e=>{if(e.target.matches?.('details.menu')&&e.target.open!==menuOpen){menuOpen=e.target.open;store.set('menu',menuOpen)}},true);
+function openM(g){menuG=g;$('mh').textContent='改菜單：'+short(g);const d=dish(g);[0,1,2].forEach(i=>$('m'+i).value=d[i]||'');$('md').showModal()}
+$('mf').onsubmit=e=>{
+  e.preventDefault();const n=[0,1,2].map(i=>$('m'+i).value.trim()).join('\n'),g=menuG,c=[...cfg.values()].find(c=>c.group==='_d'&&c.name===g),id=c?c.id:'_d-'+hash(g);
+  $('md').close();if(n===dish(g).join('\n'))return;
+  push(add(id,{tab:'meal',group:'_d',name:g,qty:'',note:n,done:false,order:0}));toast('已改菜單',()=>push(c?add(id,raw(c)):del(id)));
+};
+
+// ---- 往左滑刪除 ----
+let swallow=0;
+function wipe(list,name){
+  const xs=items.filter(x=>list.includes(x.id));if(!xs.length)return;
+  push(...xs.map(x=>del(x.id)));toast('已刪除「'+name+'」',()=>push(...xs.map(x=>add(x.id,raw(x)))));
+}
+function target(row){
+  const c=row.querySelector('[data-c]'),m=row.querySelector('[data-ids]'),k=row.querySelector('[data-k]'),w=row.querySelector('[data-w]');
+  if(c){const x=items.find(x=>x.id===c.dataset.c);return x&&{ids:[x.id],name:x.name}}
+  if(k||(w&&row.tagName==='TR')){const own=!k,t=totals(own?'own':'meal').find(t=>t.name===(k?.dataset.k??w.dataset.w));if(!t)return null;const n=new Set(t.xs.map(x=>x.group)).size;return{ids:t.xs.map(x=>x.id),name:t.name,sub:n>1?`${n} ${own?'人':'餐'}都拿掉`:''}}
+  return w&&m?{ids:m.dataset.ids.split(' '),name:w.dataset.w}:null;
+}
+function slide(dx){
+  sw.dx=dx;for(const e of sw.row.children)e.style.transform=dx?`translateX(${dx}px)`:'';
+  const a=sw.row.getBoundingClientRect(),b=$('list').getBoundingClientRect(),s=sw.btn.style;
+  s.left=a.right-b.left+dx+'px';s.top=a.top-b.top+'px';s.width=-dx+'px';s.height=a.height+'px';
+}
+function closeSw(){if(!sw)return;const o=sw;sw=null;o.row.classList.remove('drag');for(const e of o.row.children)e.style.transform='';o.btn.remove()}
+$('list').addEventListener('pointerdown',e=>{
+  if(e.target.closest('#sw'))return;
+  const row=e.target.closest('li,.mx:not(.wide) tbody tr:not(.cat),.sh div');
+  if(sw){const same=sw.row===row;closeSw();if(same)swallow=Date.now()+600;}
+  drag=e.pointerType!=='mouse'&&e.isPrimary&&row&&loaded?{row,x:e.clientX,y:e.clientY,id:e.pointerId}:null;
+});
+$('list').addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!sw){
+    if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){drag=null;return}
+    if(dx>-12||Math.abs(dx)<Math.abs(dy)*1.3)return;
+    const t=target(drag.row);if(!t||!drag.row.isConnected){drag=null;return}
+    const btn=document.createElement('button');btn.id='sw';btn.innerHTML='刪除'+(t.sub?`<small>${esc(t.sub)}</small>`:'');btn.setAttribute('aria-label','刪除 '+t.name);
+    sw={...t,row:drag.row,btn,dx:0};drag.row.classList.add('drag');$('list').append(btn);
+  }
+  slide(Math.max(-130,Math.min(0,dx)));
+});
+const lift=e=>{
+  if(!drag||e.pointerId!==drag.id)return;drag=null;if(!sw)return;swallow=Date.now()+400;
+  sw.row.classList.remove('drag');sw.dx<-45?slide(-104):closeSw();
+};
+$('list').addEventListener('pointerup',lift);$('list').addEventListener('pointercancel',lift);
+$('list').addEventListener('click',e=>{if(Date.now()<swallow&&!e.target.closest('#sw')){swallow=0;e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener('pointerdown',e=>{if(sw&&!$('list').contains(e.target))closeSw()});
+addEventListener('resize',closeSw);
+
+// ---- 未分類一次刪除 ----
+function askClear(){
+  const xs=items.filter(x=>x.tab===tab&&x.group===NONE);if(!xs.length)return;
+  $('cp').textContent=`共 ${xs.length} 項：`+xs.slice(0,8).map(x=>x.name).join('、')+(xs.length>8?` 等`:'');$('cd').showModal();
+}
+$('cgo').onclick=()=>{
+  const t=tab,xs=items.filter(x=>x.tab===t&&x.group===NONE),cs=[...cfg.values()].filter(c=>c.group==='_g'&&c.tab===t&&c.name===NONE);
+  $('cd').close();push(...xs.map(x=>del(x.id)),...cs.map(c=>del(c.id)));
+  toast(`已刪除未分類的 ${xs.length} 項`,()=>push(...cs.map(c=>add(c.id,raw(c))),...xs.map(x=>add(x.id,raw(x)))));
+};
+
 // ---- 標題 ----
 function openG(g){
   curG=g;$('gh').textContent=g===null?{meal:'新增一餐',own:'新增一個人',pack:'新增一箱'}[tab]||'新增標題':'修改標題';$('gn').value=g||'';$('gp').textContent='';
@@ -476,7 +564,7 @@ $('gf').onsubmit=e=>{
   if(n===curG){$('gd').close();return}
   if(groups(tab).includes(n)){$('gp').textContent='這一頁已經有這個標題了，換一個名稱。';return}
   if(curG===null){push(G(uid('_g-'),tab,n,Date.now()));$('gd').close();toast('已新增標題');return}
-  const o=curG,t=tab,sw=(a,b)=>[...[...cfg.values()].filter(c=>c.group==='_g'&&c.tab===t&&c.name===a).map(c=>put(c.id,{name:b})),...items.filter(x=>x.tab===t&&x.group===a).map(x=>put(x.id,{group:b}))];
+  const o=curG,t=tab,sw=(a,b)=>[...[...cfg.values()].filter(c=>(c.group==='_g'||c.group==='_d')&&c.tab===t&&c.name===a).map(c=>put(c.id,{name:b})),...items.filter(x=>x.tab===t&&x.group===a).map(x=>put(x.id,{group:b}))];
   if(views[t]===o){views={...views,[t]:n};store.set('views',views)}if(openP.delete(o))openP.add(n);push(...sw(o,n));$('gd').close();toast('已改標題',()=>push(...sw(n,o)));
 };
 function move(by){
