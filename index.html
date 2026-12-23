@@ -87,6 +87,9 @@ dialog input,dialog select{display:block;width:100%;height:46px;border:1px solid
 #toast button{color:#ffc27d;font-weight:700}
 .row{display:flex;gap:10px;align-items:center;margin-top:8px}.row input[type=text]{margin:0;flex:1}.row label{display:flex;align-items:center;gap:6px;margin:0;white-space:nowrap}
 dialog .row input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--btn)}
+.mr{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+dialog form .mr label,dialog form label.ck{display:flex;align-items:center;gap:10px;margin:0;min-height:44px;font-size:16px}dialog form label.ck{margin-top:10px}
+dialog .mr input[type=checkbox],dialog .ck input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--btn)}dialog .mr input[type=text]{margin:0}
 .line{display:block;width:100%;border:1px solid var(--soft);border-radius:14px;font-weight:700;margin-top:10px}
 dialog h3{font-size:17px;margin:22px 0 2px}dialog p{margin:6px 0;color:var(--soft);font-size:15px}
 .rec h3{border-bottom:2px dashed var(--tent);padding-bottom:4px}.rec div{padding:3px 0}
@@ -97,6 +100,12 @@ dialog h3{font-size:17px;margin:22px 0 2px}dialog p{margin:6px 0;color:var(--sof
 <div class="row" id="mv"><button type="button" class="line" id="up">往上移</button><button type="button" class="line" id="down">往下移</button></div>
 <p id="gp" role="status"></p>
 <div class="acts"><button type="button" class="del" id="gdel">刪除標題</button><button type="button" data-x="gd" style="padding:0 12px">取消</button><button class="main">儲存</button></div></form></dialog>
+<dialog id="fd" aria-labelledby="fh"><form id="ff"><h2 id="fh">新增食材</h2>
+<label>食材名稱<input id="f1" required maxlength="60" autocomplete="off"></label>
+<h3>哪幾餐要用</h3><div id="fr"></div>
+<div id="fs"><label class="ck"><input type="checkbox" id="f2">同時加到採買</label><label id="f4" hidden>放在採買的哪一類<select id="f3"></select></label></div>
+<p id="fp" role="status"></p>
+<div class="acts"><button type="button" class="del" id="fdel">刪除食材</button><button type="button" data-x="fd" style="padding:0 12px">取消</button><button class="main">儲存</button></div></form></dialog>
 <dialog id="sd" aria-labelledby="sh"><form id="sf"><h2 id="sh">設定</h2>
 <label>網站標題<input id="s1" required maxlength="40" autocomplete="off"></label>
 <label>日期和人數<input id="s2" maxlength="80" autocomplete="off"></label>
@@ -130,7 +139,8 @@ dialog h3{font-size:17px;margin:22px 0 2px}dialog p{margin:6px 0;color:var(--sof
 const API='https://script.google.com/macros/s/AKfycbys2fpxOJ3IDpn9IxWiJQMI67Fmyyx0U2tlumGuoucewydUHZnurH9Qh9dem6Joh11MlA/exec';
 const $=i=>document.getElementById(i);
 const TAB0=[['shop','採買'],['pack','打包'],['meal','每餐食材'],['time','時程'],['cookie','餅乾手作'],['recipe','食譜'],['own','自備清單']];
-const NEW='__new__',NONE='未分類';
+const NEW='__new__',NONE='未分類',ANY='不指定餐';
+const last=n=>n===NONE?2:n===ANY?1:0;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('camp-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('camp-'+k,JSON.stringify(v))}catch{}}};
 let base=store.get('base',null),queue=store.get('queue',[]),token=store.get('token',''),info=store.get('info',{}),ver=store.get('ver',1);
 let busy=false,items=[],cfg=new Map(),loaded=false,tab=store.get('tab','shop'),edit=null,undoFn=null,tm=0,curG=null;
@@ -145,7 +155,7 @@ function groupList(t){
   const m=new Map();
   for(const c of cfg.values())if(c.group==='_g'&&c.tab===t&&!m.has(c.name))m.set(c.name,{name:c.name,id:c.id,pos:c.order});
   for(const x of items)if(x.tab===t){const g=m.get(x.group);if(!g)m.set(x.group,{name:x.group,id:null,pos:x.order,auto:1});else if(g.auto&&x.order<g.pos)g.pos=x.order}
-  return [...m.values()].sort((a,b)=>(a.name===NONE)-(b.name===NONE)||a.pos-b.pos);
+  return [...m.values()].sort((a,b)=>last(a.name)-last(b.name)||a.pos-b.pos);
 }
 const groups=t=>groupList(t).map(g=>g.name);
 function rebuild(){
@@ -184,16 +194,16 @@ function migrate(){
 }
 const key=n=>n.replace(/[（(].*?[）)]/g,'').replace(/\s/g,'');
 const num=q=>{const m=String(q||'').trim().match(/^(共約|約|共)?\s*(半|\d+(?:\.\d+)?)\s*([^\d～~\-、\s]{1,4})$/);return m?{ab:/約/.test(m[1]||''),n:m[2]==='半'?.5:+m[2],u:m[3]}:null};
+function sum(qs){
+  const by=new Map();let ab=false;
+  for(const n of qs.map(num))if(n){by.set(n.u,(by.get(n.u)||0)+n.n);ab=ab||n.ab}
+  return [...by].map(([u,v])=>(ab?'約 ':'')+(v===.5?'半'+u:+v.toFixed(2)+(/^[a-z]/i.test(u)?'':' ')+u)).join('、');
+}
+const short=g=>g.split(/[：:]/)[0];
 function totals(){
   const m=new Map();
-  for(const g of groups('meal'))for(const x of items)if(x.tab==='meal'&&x.group===g){const k=key(x.name);if(!k)continue;if(!m.has(k))m.set(k,[]);m.get(k).push(x)}
-  return [...m].map(([name,xs])=>{
-    const ns=xs.map(x=>num(x.qty)),by=new Map();let ab=false;
-    ns.forEach(n=>{if(n){by.set(n.u,(by.get(n.u)||0)+n.n);ab=ab||n.ab}});
-    const f=v=>v===.5?'半':String(+v.toFixed(2)).replace(/^(\d+)\.5$/,'$1.5');
-    return{name,xs,qty:[...by].map(([u,v])=>(ab?'約 ':'')+f(v)+(v===.5?'':/^[a-z]/i.test(u)?'':' ')+u).join('、'),
-      note:xs.map(x=>x.group.split(/[：:]/)[0]+(x.qty&&(xs.length>1||!num(x.qty))?' '+x.qty:'')).join('、')};
-  });
+  for(const g of groups('meal'))for(const x of items)if(x.tab==='meal'&&x.group===g){const k=key(x.name)||x.name;if(!m.has(k))m.set(k,[]);m.get(k).push(x)}
+  return [...m].map(([name,xs])=>({name,xs,qty:sum(xs.map(x=>x.qty)),note:xs.map(x=>short(x.group)+(x.qty&&(xs.length>1||!num(x.qty))?' '+x.qty:'')).join('、')}));
 }
 
 function render(){
@@ -204,10 +214,10 @@ function render(){
   const gs=groups(tab);let h='';
   if(tab==='meal'){
     const all=totals(),show=all.filter(t=>(!todo||t.xs.some(x=>!x.done))&&(!f||(t.name+t.note).toLowerCase().includes(f)));
-    if(show.length){
+    if(show.length||(!f&&!todo)){
       const left=all.filter(t=>t.xs.some(x=>!x.done)).length;
-      h+=`<section class="sum"><h2><b class="t">全部食材</b><span>${left?'還有 '+left+' 樣':'都備好了'}</span></h2><ul>`+show.map(t=>{const d=t.xs.every(x=>x.done);return `<li class="${d?'on':''}"><label><input type="checkbox" id="s-${esc(t.xs[0].id)}" data-s="${esc(t.name)}" ${d?'checked':t.xs.some(x=>x.done)?'data-half':''}><span><b>${esc(t.name)}</b>${t.qty?`<i>${esc(t.qty)}</i>`:''}<em>${esc(t.note)}</em></span></label></li>`}).join('')+`</ul></section>`;
-      if(!f&&gs.length)h+=`<div class="jump">${gs.map((g,i)=>`<button data-j="${i}">${esc(g.split(/[：:]/)[0])}</button>`).join('')}</div>`;
+      h+=`<section class="sum"><h2><b class="t">全部食材</b><span>${left?'還有 '+left+' 樣':all.length?'都備好了':'還沒有食材'}</span></h2><ul>`+show.map(t=>{const d=t.xs.every(x=>x.done);return `<li class="${d?'on':''}"><label><input type="checkbox" id="s-${esc(t.xs[0].id)}" data-s="${esc(t.name)}" ${d?'checked':t.xs.some(x=>x.done)?'data-half':''}><span><b>${esc(t.name)}</b>${t.qty?`<i>${esc(t.qty)}</i>`:''}<em>${esc(t.note)}</em></span></label><button data-k="${esc(t.name)}" aria-label="修改 ${esc(t.name)}">修改</button></li>`}).join('')+`</ul><button class="more" data-newfood="1">＋ 新增食材</button></section>`;
+      if(!f&&gs.length)h+=`<div class="jump">${gs.map((g,i)=>`<button data-j="${i}">${esc(short(g))}</button>`).join('')}</div>`;
     }
   }
   gs.forEach((g,i)=>{
@@ -279,7 +289,7 @@ $('find').oninput=render;$('todo').onchange=render;
 $('add').onclick=()=>ready()&&open(null,groups(tab)[0]);
 $('list').onclick=e=>{
   const b=e.target.closest('button');if(!b||!ready())return;const d=b.dataset,gs=groups(tab);
-  if(d.e)open(d.e);else if(d.g)open(null,gs[d.g]);else if(d.h)openG(gs[d.h]);else if(b.id==='newg')openG(null);
+  if(d.e)open(d.e);else if(d.k)openF(d.k);else if(d.newfood)openF(null);else if(d.g)open(null,gs[d.g]);else if(d.h)openG(gs[d.h]);else if(b.id==='newg')openG(null);
   else if(d.j)$('g-'+d.j)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 };
 $('list').onchange=e=>{
@@ -305,6 +315,48 @@ $('del').onclick=()=>{
   push(del(x.id));toast('已刪除「'+x.name+'」',()=>push(add(x.id,raw(x))));
 };
 $('undo').onclick=()=>{$('toast').hidden=true;const f=undoFn;undoFn=null;f?.()};
+
+// ---- 全部食材：改總表就是改每一餐 ----
+let food=null,rows=[];
+function openF(k){
+  food=k===null?null:totals().find(t=>t.name===k)||null;if(k!==null&&!food)return;
+  const xs=food?food.xs:[],gs=groups('meal').filter(g=>g!==ANY&&(g!==NONE||xs.some(x=>x.group===g)));
+  rows=[...gs,ANY];
+  $('fh').textContent=food?'修改食材':'新增食材';$('f1').value=food?food.name:'';
+  $('fr').innerHTML=rows.map((g,i)=>{const x=xs.find(x=>x.group===g),n=esc(gs.filter(o=>short(o)===short(g)).length>1?g:short(g));return `<div class="mr"><label><input type="checkbox" id="fc-${i}" ${x?'checked':''}>${n}</label><input type="text" id="fq-${i}" value="${esc(x?.qty)}" maxlength="40" placeholder="數量" aria-label="${n}的數量" autocomplete="off"></div>`}).join('');
+  $('fs').hidden=!!food;$('f2').checked=false;$('f4').hidden=true;
+  const sg=groups('shop');$('f3').innerHTML=(sg.length?sg:['要買的']).map(g=>`<option value="${esc(g)}">${esc(g)}</option>`).join('');
+  $('fdel').hidden=!food;$('fp').textContent=food?'按「刪除食材」會從這裡拿掉：'+[...new Set(xs.map(x=>short(x.group)))].join('、'):'';
+  $('fd').showModal();if(!food)$('f1').focus();
+}
+$('fr').oninput=e=>{const m=e.target.id.match(/^fq-(\d+)$/);if(m&&e.target.value.trim())$('fc-'+m[1]).checked=true};
+$('f2').onchange=()=>$('f4').hidden=!$('f2').checked;
+$('ff').onsubmit=e=>{
+  e.preventDefault();const name=$('f1').value.trim(),k=key(name)||name;if(!name)return;
+  if(k!==food?.name&&totals().some(t=>t.name===k)){$('fp').textContent=`總表裡已經有「${k}」了，請直接修改那一項。`;return}
+  const xs=food?food.xs:[];let on=rows.map((g,i)=>({g,on:$('fc-'+i).checked,qty:$('fq-'+i).value.trim()}));
+  if(!on.some(r=>r.on)){if(food){$('fp').textContent='至少選一餐，或選「不指定餐」。';return}on[on.length-1].on=true}
+  const ops=[],made=[],touched=new Map(),now=Date.now();
+  const tail=x=>(x.name.match(/[（(].*?[）)]\s*$/)||[''])[0];
+  on.forEach((r,i)=>{
+    const mine=xs.filter(x=>x.group===r.g);
+    if(!r.on){for(const x of mine){touched.set(x.id,x);ops.push(del(x.id))}return}
+    if(!mine.length){const id=uid('n')+i;made.push(id);ops.push(add(id,{tab:'meal',group:r.g,name,qty:r.qty,note:'',done:false,order:now+i}));return}
+    mine.forEach((x,j)=>{const d={};if(food&&name!==food.name)d.name=name+(/[（(]/.test(name)?'':tail(x));if(!j&&r.qty!==(x.qty||''))d.qty=r.qty;if(Object.keys(d).length){touched.set(x.id,x);ops.push(put(x.id,d))}});
+  });
+  let extra='';
+  if(!food&&$('f2').checked){
+    if(items.some(x=>x.tab==='shop'&&key(x.name)===k))extra='，採買裡本來就有了';
+    else{const id=uid('n')+'s';made.push(id);const u=on.filter(r=>r.on);ops.push(add(id,{tab:'shop',group:$('f3').value,name,qty:sum(u.map(r=>r.qty))||u.map(r=>r.qty).filter(Boolean).join('、'),note:u.filter(r=>r.g!==ANY).map(r=>short(r.g)).join('、')+(u.some(r=>r.g!==ANY)?'用':''),done:false,order:now}));extra='，也加到採買了'}
+  }
+  $('fd').close();if(!ops.length)return;
+  push(...ops);
+  toast((food?'已修改食材':'已新增食材')+extra,()=>push(...made.map(del),...[...touched.values()].map(x=>add(x.id,raw(x)))));
+};
+$('fdel').onclick=()=>{
+  const t=food;$('fd').close();push(...t.xs.map(x=>del(x.id)));
+  toast('已刪除「'+t.name+'」',()=>push(...t.xs.map(x=>add(x.id,raw(x)))));
+};
 
 // ---- 標題 ----
 function openG(g){
