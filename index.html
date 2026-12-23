@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;700;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f8f6f2,#0f1830);--card:light-dark(#fff,#18233f);--ink:light-dark(#1c2647,#eef0f8);--soft:light-dark(#5d6685,#aab3cf);--line:light-dark(#e6e4e0,#2b385b);--fill:light-dark(#fff0db,#3a3040);--tent:#f0a04b;--btn:light-dark(#b4531a,#ffb869);--onbtn:light-dark(#fff,#2b1600);--night:#1c2a52}
+:root{color-scheme:light dark;--bg:light-dark(#f8f6f2,#0f1830);--card:light-dark(#fff,#18233f);--ink:light-dark(#1c2647,#eef0f8);--soft:light-dark(#5d6685,#aab3cf);--line:light-dark(#e6e4e0,#2b385b);--fill:light-dark(#fff0db,#3a3040);--tent:#f0a04b;--btn:light-dark(#b4531a,#ffb869);--onbtn:light-dark(#fff,#2b1600);--night:#1c2a52;--red:light-dark(#b3141d,#ff9a9a);--good:light-dark(#22744a,#7fd6a4)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Chiron GoRound TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
@@ -41,8 +41,8 @@ nav .w{display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));paddi
 nav button{padding:8px 0;font-size:clamp(14px,4vw,16px);white-space:nowrap;font-weight:700;color:var(--soft);border-bottom:4px solid transparent}
 nav button small{display:block;font-weight:400;font-size:13px;font-variant-numeric:tabular-nums}
 nav button[aria-pressed=true]{color:var(--ink);border-color:var(--tent)}
-.tools{display:flex;gap:10px;align-items:center;padding-block:14px;flex-wrap:wrap}
-.tools input[type=search]{flex:1 1 170px;height:44px;border:1px solid var(--soft);border-radius:14px;background:var(--card);padding:0 12px}
+.tools{display:flex;gap:10px;align-items:center;padding-block:10px;flex-wrap:nowrap}.tools label,.tools button{flex:none;font-size:15px}
+.tools input[type=search]{flex:1 1 90px;height:44px;border:1px solid var(--soft);border-radius:14px;background:var(--card);padding:0 12px}
 .tools label{display:flex;align-items:center;gap:8px;min-height:44px}
 .tools input[type=checkbox]{width:22px;height:22px;accent-color:var(--btn)}
 .main{background:var(--btn);color:var(--onbtn);font-weight:700;border-radius:99px;padding:0 18px}
@@ -50,7 +50,7 @@ nav button[aria-pressed=true]{color:var(--ink);border-color:var(--tent)}
 </style>
 <nav><div class="w" id="tabs"></div></nav>
 <main class="w">
-<div class="tools"><input type="search" id="find" placeholder="找項目" aria-label="找項目"><label><input type="checkbox" id="todo">只看未完成</label><button class="main" id="add">新增項目</button></div>
+<div class="tools"><input type="search" id="find" placeholder="找項目" aria-label="找項目"><label><input type="checkbox" id="todo">只看未完成</label><button class="main" id="add">新增</button></div>
 <p id="msg" role="status">清單載入中…</p>
 
 <style>
@@ -65,7 +65,35 @@ li b{font-weight:500}li i{font-style:normal;font-weight:700;color:var(--btn);mar
 li em{display:block;font-style:normal;font-size:14px;color:var(--soft)}
 li.on b,li.on i{color:var(--soft);text-decoration:line-through;font-weight:400}
 h2 .t{flex:1;overflow-wrap:anywhere}h2 button{flex:none;font-size:15px;font-weight:700;color:var(--soft);padding:0 0 0 6px;min-height:36px}
-.sum{background:var(--fill)}.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.jump button{border:1px solid var(--soft);border-radius:99px;padding:0 14px;font-weight:700;font-size:15px}
+.say{font-size:20px;font-weight:900;margin:2px 0 12px;line-height:1.35}.say b{color:var(--red)}.say.ok{color:var(--good)}
+.mx{padding:0 0 4px}.mx.wide{overflow-x:auto}
+.mx table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.mx thead th{position:sticky;top:var(--nav,98px);z-index:3;background:var(--card);border-bottom:2px solid var(--ink);padding:0;font-size:14px;line-height:1.2;vertical-align:bottom}
+.mx.wide thead th{position:static}.mx thead th:first-child{border-radius:20px 0 0}.mx thead th:last-child{border-radius:0 20px 0 0}
+.mx thead button{width:100%;padding:8px 0;font-weight:700;word-break:break-all;min-height:48px}.mx thead small{display:block;font-weight:500;color:var(--soft);font-size:13px}
+.mx thead small.ok{color:var(--good);font-weight:700}
+.mx td{border-bottom:1px solid var(--line);padding:0;text-align:center;height:40px}.hint{margin:-8px 0 10px;color:var(--soft);font-size:14px}
+.mx td.n{text-align:left}.mx td.n button{width:100%;text-align:left;padding:4px 4px 4px 0;font-weight:500;line-height:1.25;overflow-wrap:anywhere}
+.mx .own td.n button{padding-left:14px}.mx td.n i{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--btn)}
+.mx td.n em{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-style:normal;font-size:13px;color:var(--soft);font-weight:400}
+.mx tr.on td.n button,.mx tr.on i,.mx tr.on .q{color:var(--soft);font-weight:400}.mx tr.on td.n b{text-decoration:line-through;font-weight:400}.mx td b{font-weight:500}
+.mx td.n button{min-height:40px}.mx .own td.n em{-webkit-line-clamp:1}.mx label{display:grid;place-items:center;min-height:40px;cursor:pointer}.mx td.all label{display:flex;justify-content:center;gap:8px}
+.mx input,.sh input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:2.5px solid var(--tent);border-radius:9px;background:var(--fill);display:grid;place-items:center;cursor:pointer}
+.mx input:checked,.sh input:checked{background:none;border-color:transparent}
+.mx input:checked::after,.sh input:checked::after{content:"";width:8px;height:15px;border:solid var(--good);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.mx input:indeterminate::after{content:"";width:12px;height:3px;background:var(--btn)}
+.mx .q{display:inline-block;min-width:28px;padding:3px 2px;border-radius:7px;background:var(--fill);font-size:13px;font-weight:700;white-space:nowrap}.mx tr.on .q{background:none}
+.mx .no{color:var(--line)}
+.mx .cat td{height:auto;border:0;text-align:left;background:var(--bg)}.mx .cat button,.mx .cat div{display:flex;justify-content:space-between;width:100%;padding:9px 14px;font-weight:900;font-size:16px;min-height:42px;align-items:center}
+.mx .cat span{font-weight:700;font-size:14px;color:var(--soft)}.mx .cat .ok{color:var(--good)}.mx .red td{color:var(--red)}.mx tr.imp td.n b{color:var(--red);font-weight:700}
+.sh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.sh div{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);min-height:46px}.sh button{flex:1;text-align:left;padding:4px 0;line-height:1.25}.sh .on button{color:var(--soft);text-decoration:line-through}
+.box{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}.box section{margin:0;padding:0}
+.box .big{width:100%;text-align:left;padding:14px;display:block;min-height:104px}.box .big b{display:block;font-weight:900;font-size:17px;line-height:1.3;overflow-wrap:anywhere}.box .big span{display:block;color:var(--btn);font-weight:700;margin-top:4px}
+.box .big u{display:block;height:7px;border-radius:9px;background:var(--line);margin-top:9px;overflow:hidden}.box .big u::before{content:"";display:block;height:100%;width:var(--p);background:var(--good)}
+.box .fin .big b{color:var(--soft)}.box .fin .big span{color:var(--good)}.box .openb{grid-column:1/-1}.box .in{padding:0 16px 6px;border-top:2px dashed var(--tent)}.box .openb .big{min-height:0}
+@media(min-width:700px){.box{grid-template-columns:repeat(3,minmax(0,1fr))}.sh{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.jump button[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}
+.view li{font-size:18px}.view li label{padding:14px 0}.view li input{width:30px;height:30px}.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.jump button{border:1px solid var(--soft);border-radius:99px;padding:0 14px;font-weight:700;font-size:15px}
 #newg{width:100%;border:2px dashed var(--soft);border-radius:20px;font-weight:700;color:var(--btn);min-height:54px}
 section{scroll-margin-top:130px}
 li button,.more{color:var(--soft);padding:0 10px;font-size:15px}
@@ -102,7 +130,10 @@ dialog h3{font-size:17px;margin:22px 0 2px}dialog p{margin:6px 0;color:var(--sof
 <div class="acts"><button type="button" class="del" id="gdel">刪除標題</button><button type="button" data-x="gd" style="padding:0 12px">取消</button><button class="main">儲存</button></div></form></dialog>
 <dialog id="fd" aria-labelledby="fh"><form id="ff"><h2 id="fh">新增食材</h2>
 <label>食材名稱<input id="f1" required maxlength="60" autocomplete="off"></label>
-<h3>哪幾餐要用</h3><div id="fr"></div>
+<h3 id="f6">哪幾餐要用</h3><div id="fr"></div>
+<label id="f7">備註<input id="f8" maxlength="200" placeholder="可不填" autocomplete="off"></label>
+<label class="ck" id="f9"><input type="checkbox" id="fi">重要，不能忘記</label>
+<label id="fa">分類<select id="f5"></select></label>
 <div id="fs"><label class="ck"><input type="checkbox" id="f2">同時加到採買</label><label id="f4" hidden>放在採買的哪一類<select id="f3"></select></label></div>
 <p id="fp" role="status"></p>
 <div class="acts"><button type="button" class="del" id="fdel">刪除食材</button><button type="button" data-x="fd" style="padding:0 12px">取消</button><button class="main">儲存</button></div></form></dialog>
@@ -199,40 +230,101 @@ function sum(qs){
   for(const n of qs.map(num))if(n){by.set(n.u,(by.get(n.u)||0)+n.n);ab=ab||n.ab}
   return [...by].map(([u,v])=>(ab?'約 ':'')+(v===.5?'半'+u:+v.toFixed(2)+(/^[a-z]/i.test(u)?'':' ')+u)).join('、');
 }
+const hash=t=>{let a=2166136261,b=5381;for(const c of t){const n=c.codePointAt(0);a=Math.imul(a^n,16777619);b=Math.imul(b,33)^n}return (a>>>0).toString(36)+(b>>>0).toString(36)};
+const CATS=['肉和海鮮','蔬菜菇類','蛋奶豆','主食','醬料鍋底','其他'];
+const RULE=[[3,/餅粉|麵粉/],[2,/奶油$|起[士司]|鮮奶|牛奶$|^雞?蛋$|水煮蛋|豆[腐漿皮]/],[4,/鍋底|醬|咖[哩喱]|湯[包塊]|油$|[塩鹽糖醋粉]/],[0,/肉|牛排|排骨|魚|蝦|蛤|貝|香腸|鑫鑫腸|火腿|培根|丸|雞|花枝/],[3,/年糕|米|麵|可頌|吐司|飯|冬粉|貝果/],[1,/菜|菇|[葱蔥蒜薑蓮筍瓜椒]|蘿蔔|薯|玉米|番茄|春菊|豆芽/]];
+const catOf=k=>{const c=cfg.get('_c-'+hash(k))?.qty;return CATS.includes(c)?c:CATS[RULE.find(r=>r[1].test(k))?.[0]??5]};
+const impGuess=k=>/^針|[^眼]藥$/.test(k),impOf=k=>{const c=cfg.get('_p-'+hash(k));return c?!!c.done:impGuess(k)};
+const SHARE=g=>/共用/.test(g),people=()=>groups('own').filter(g=>!SHARE(g)&&g!==NONE);
 const short=g=>g.split(/[：:]/)[0];
-function totals(){
+function totals(tb='meal'){
   const m=new Map();
-  for(const g of groups('meal'))for(const x of items)if(x.tab==='meal'&&x.group===g){const k=key(x.name)||x.name;if(!m.has(k))m.set(k,[]);m.get(k).push(x)}
+  for(const g of groups(tb))for(const x of items)if(x.tab===tb&&x.group===g){const k=tb==='own'?x.name:key(x.name)||x.name;if(!m.has(k))m.set(k,[]);m.get(k).push(x)}
   return [...m].map(([name,xs])=>({name,xs,qty:sum(xs.map(x=>x.qty)),note:xs.map(x=>short(x.group)+(x.qty&&(xs.length>1||!num(x.qty))?' '+x.qty:'')).join('、')}));
 }
 
+let views=store.get('views',{}),openC=new Map(),openP=new Set();
+const ids=xs=>esc(xs.map(x=>x.id).join(' ')),tick=(xs,l)=>`<input type="checkbox" id="m-${esc(xs[0].id)}" data-ids="${ids(xs)}" aria-label="${esc(l)}" ${xs.every(x=>x.done)?'checked':xs.some(x=>x.done)?'data-half':''}>`;
+const colName=g=>{const n=short(g);return n.length===3?esc(n[0])+'<br>'+esc(n.slice(1)):esc(n)};
+const wide=(n,first,w)=>first+n*w>Math.min(innerWidth,860)-32;
+function chips(gs,sel){return `<div class="jump"><button data-v="-1" aria-pressed="${sel===null}">總表</button>${gs.map((g,i)=>`<button data-v="${i}" aria-pressed="${sel===g}">${esc(short(g))}</button>`).join('')}</div>`}
+const li=x=>`<li class="${x.done?'on':''}"><label><input type="checkbox" id="c-${esc(x.id)}" data-c="${esc(x.id)}" ${x.done?'checked':''}><span><b>${esc(x.name)}</b>${x.qty?`<i>${esc(x.qty)}</i>`:''}${x.note?`<em>${esc(x.note)}</em>`:''}</span></label><button data-e="${esc(x.id)}" aria-label="修改 ${esc(x.name)}">修改</button></li>`;
+const leftText=(n,all,u)=>n?`還有 ${n} ${u||'項'}`:all?'完成':'還沒有項目';
+
+function foodTable(f,todo){
+  const ms=groups('meal').filter(g=>g!==ANY&&g!==NONE),all=totals(),left=all.filter(t=>t.xs.some(x=>!x.done)).length;
+  let h=`<p class="say ${left?'':'ok'}">${left?`食材還差 <b>${left}</b> 樣，共 ${all.length} 樣`:all.length?'食材都備齊了':'還沒有食材'}</p><p class="hint">點餐名只看那一餐，點食材可以修改。</p>`;
+  const W=wide(ms.length,140,34);
+  h+=`<section class="mx ${W?'wide':''}"><table ${W?`style="width:${140+ms.length*44}px"`:''}><colgroup><col style="width:44px"><col>${ms.map(()=>`<col style="width:${innerWidth>700?64:W?44:34}px">`).join('')}</colgroup><thead><tr><th><span style="display:block;padding-bottom:16px">備齊</span></th><th></th>${ms.map(g=>`<th><button data-m="${esc(g)}" aria-label="只看${esc(short(g))}">${colName(g)}</button></th>`).join('')}</tr></thead><tbody>`;
+  for(const c of CATS){
+    const a=all.filter(t=>catOf(t.name)===c);if(!a.length)continue;
+    const n=a.filter(t=>t.xs.some(x=>!x.done)).length,show=a.filter(t=>(!todo||t.xs.some(x=>!x.done))&&(!f||(t.name+t.note).toLowerCase().includes(f)));
+    if(!show.length&&(f||todo))continue;
+    const op=f||todo?true:openC.has(c)?openC.get(c):n>0;
+    h+=`<tr class="cat"><td colspan="${ms.length+2}"><button data-cat="${esc(c)}" aria-expanded="${op}">${c}<span class="${n?'':'ok'}">${n?`還差 ${n} 樣`:`${a.length} 樣完成`}${op?'':'，點開看'}</span></button></td></tr>`;
+    if(op)h+=show.map(t=>{const out=t.xs.filter(x=>x.group===ANY||x.group===NONE);
+      return `<tr class="${t.xs.every(x=>x.done)?'on':''}"><td><label>${tick(t.xs,t.name+'備齊')}</label></td><td class="n"><button data-k="${esc(t.name)}"><b>${esc(t.name)}</b>${t.qty?`<i>${esc(t.qty)}</i>`:''}${out.length?`<em>${esc(out[0].group)}</em>`:''}</button></td>${ms.map(g=>{const xs=t.xs.filter(x=>x.group===g);if(!xs.length)return'<td class="no">·</td>';const q=xs.map(x=>num(x.qty)).filter(Boolean);return `<td><span class="q">${q.length?(q.some(n=>n.ab)?'約':'')+(q.length===1&&q[0].n===.5?'半':+q.reduce((s,n)=>s+n.n,0).toFixed(2)):'●'}</span></td>`}).join('')}</tr>`}).join('');
+  }
+  return h+'</tbody></table><button class="more" data-newfood="1" style="padding:0 14px">＋ 新增食材</button></section>';
+}
+function ownTable(f,todo){
+  const ps=people(),all=totals('own'),mine=items.filter(x=>x.tab==='own'),left=mine.filter(x=>!x.done);
+  const il=left.filter(x=>impOf(x.name)).length;
+  let h=`<p class="say ${left.length?'':'ok'}">${left.length?`還差 <b>${left.length}</b> 項${il?`，重要的有 <b>${il}</b> 項`:'，重要的都帶了'}`:mine.length?'都帶齊了，可以出發':'還沒有物品'}</p><p class="hint">點名字只看那個人，點物品可以修改。</p>`;
+  const ok=t=>(!todo||t.xs.some(x=>!x.done))&&(!f||[t.name,...t.xs.map(x=>x.note+x.group)].join(' ').toLowerCase().includes(f));
+  const solo=t=>t.xs.every(x=>!ps.includes(x.group)),W=wide(ps.length,116,46);
+  const A=all.filter(t=>impOf(t.name)),rest=all.filter(t=>!impOf(t.name)&&!solo(t)),each=t=>ps.every(p=>t.xs.some(x=>x.group===p));
+  h+=`<section class="mx ${W?'wide':''}"><table class="own" ${W?`style="width:${120+ps.length*56}px"`:''}><colgroup><col>${ps.map(()=>`<col style="width:${innerWidth>700?100:W?56:Math.min(58,Math.floor((Math.min(innerWidth,860)-150)/ps.length))}px">`).join('')}</colgroup><thead><tr><th></th>${ps.map(p=>{const a=mine.filter(x=>x.group===p),d=a.filter(x=>x.done).length;return `<th><button data-m="${esc(p)}" aria-label="只看${esc(p)}">${esc(p)}<small class="${a.length&&d===a.length?'ok':''}">${d}/${a.length}</small></button></th>`}).join('')}</tr></thead><tbody>`;
+  for(const[n,a,c]of[['重要，不能忘記',A,'red'],['每個人都要',rest.filter(each),''],['部分人要',rest.filter(t=>!each(t)),'']]){
+    const show=a.filter(ok);if(!show.length)continue;const m=a.reduce((s,t)=>s+t.xs.filter(x=>!x.done).length,0);
+    h+=`<tr class="cat ${c}"><td colspan="${ps.length+1}"><div>${n}<span class="${m?'':'ok'}">${m?`還差 ${m} 項`:'完成'}</span></div></td></tr>`+show.map(t=>{
+      const o=t.xs.filter(x=>!ps.includes(x.group)),notes=[...new Set(t.xs.map(x=>x.note).filter(Boolean))],qs=[...new Set(t.xs.map(x=>x.qty).filter(Boolean))];
+      return `<tr class="${t.xs.every(x=>x.done)?'on':''} ${c?'imp':''}"><td class="n"><button data-w="${esc(t.name)}"><b>${esc(t.name)}</b>${qs.length?`<i>${esc(qs.join('、'))}</i>`:''}${notes.length?`<em>${esc(notes.join('；'))}</em>`:''}</button></td>${solo(t)?`<td class="all" colspan="${ps.length}"><label>${tick(t.xs,t.name)}${esc([...new Set(o.map(x=>x.group))].join('、'))}</label></td>`:ps.map(p=>{const xs=t.xs.filter(x=>x.group===p);return xs.length?`<td><label>${tick(xs,p+'的'+t.name)}</label></td>`:'<td class="no">·</td>'}).join('')}</tr>`}).join('');
+  }
+  h+='</tbody></table><button class="more" data-newown="1" style="padding:0 14px">＋ 新增物品</button></section>';
+  for(const g of groups('own').filter(g=>!ps.includes(g))){
+    const a=mine.filter(x=>x.group===g&&!(impOf(x.name)&&solo(all.find(t=>t.name===x.name)))),show=a.filter(x=>ok({name:x.name,xs:[x]}));if(!show.length)continue;const n=a.filter(x=>!x.done).length;
+    h+=`<section><h2><b class="t">${esc(g)}</b><span>${leftText(n,a.length)}</span></h2><div class="sh">${show.map(x=>`<div class="${x.done?'on':''}">${tick([x],x.name)}<button data-w="${esc(x.name)}">${esc(x.name)}${x.qty?' '+esc(x.qty):''}</button></div>`).join('')}</div></section>`;
+  }
+  return h;
+}
+function packCards(gs,f,todo){
+  const a=items.filter(x=>x.tab==='pack'),left=a.filter(x=>!x.done).length,full=gs.filter(g=>{const b=a.filter(x=>x.group===g);return b.length&&b.every(x=>x.done)}).length;
+  let h=`<p class="say ${left?'':'ok'}">${left?`裝好 ${full} 箱，共 ${gs.length} 箱，還差 <b>${left}</b> 項`:a.length?'全部裝好，可以上車':'還沒有項目'}</p><div class="box">`;
+  gs.forEach((g,i)=>{
+    const b=a.filter(x=>x.group===g),show=b.filter(x=>(!todo||!x.done)&&(!f||[x.name,x.note,x.qty,g].join(' ').toLowerCase().includes(f)));
+    if(!show.length&&(f||todo))return;const n=b.filter(x=>!x.done).length,op=f||openP.has(g);
+    h+=`<section class="${op?'openb':''} ${b.length&&!n?'fin':''}"><button class="big" id="p-${i}" data-p="${i}" aria-expanded="${!!op}"><b>${esc(g)}</b><span>${n?`還差 ${n} 項`:b.length?'裝好了':'還沒有項目'}</span><u style="--p:${b.length?Math.round((b.length-n)/b.length*100):0}%"></u></button>${op?`<div class="in"><ul>${show.map(li).join('')}</ul><div style="display:flex;justify-content:space-between"><button class="more" data-g="${i}">＋ 加到這一箱</button><button class="more" data-h="${i}">改標題</button></div></div>`:''}</section>`;
+  });
+  return h+'</div>';
+}
+const cur=()=>{const v=views[tab];return groups(tab).includes(v)?v:null};
 function render(){
   const T=tabs().filter(t=>!t.off);$('tabs').style.setProperty('--n',T.length);
-  $('tabs').innerHTML=T.map(({k,name})=>{const a=items.filter(x=>x.tab===k);return `<button id="tab-${k}" data-t="${k}" aria-pressed="${k===tab}">${esc(name)}<small>${a.filter(x=>x.done).length} / ${a.length}</small></button>`}).join('');
+  $('tabs').innerHTML=T.map(({k,name})=>{const a=k==='meal'?totals().map(t=>({done:t.xs.every(x=>x.done)})):items.filter(x=>x.tab===k);return `<button id="tab-${k}" data-t="${k}" aria-pressed="${k===tab}">${esc(name)}<small>${a.filter(x=>x.done).length} / ${a.length}</small></button>`}).join('');
+  document.documentElement.style.setProperty('--nav',document.querySelector('nav').offsetHeight-1+'px');
   if(!loaded)return;
   const f=$('find').value.trim().toLowerCase(),todo=$('todo').checked,focus=document.activeElement?.id;
-  const gs=groups(tab);let h='';
-  if(tab==='meal'){
-    const all=totals(),show=all.filter(t=>(!todo||t.xs.some(x=>!x.done))&&(!f||(t.name+t.note).toLowerCase().includes(f)));
-    if(show.length||(!f&&!todo)){
-      const left=all.filter(t=>t.xs.some(x=>!x.done)).length;
-      h+=`<section class="sum"><h2><b class="t">全部食材</b><span>${left?'還有 '+left+' 樣':all.length?'都備好了':'還沒有食材'}</span></h2><ul>`+show.map(t=>{const d=t.xs.every(x=>x.done);return `<li class="${d?'on':''}"><label><input type="checkbox" id="s-${esc(t.xs[0].id)}" data-s="${esc(t.name)}" ${d?'checked':t.xs.some(x=>x.done)?'data-half':''}><span><b>${esc(t.name)}</b>${t.qty?`<i>${esc(t.qty)}</i>`:''}<em>${esc(t.note)}</em></span></label><button data-k="${esc(t.name)}" aria-label="修改 ${esc(t.name)}">修改</button></li>`}).join('')+`</ul><button class="more" data-newfood="1">＋ 新增食材</button></section>`;
-      if(!f&&gs.length)h+=`<div class="jump">${gs.map((g,i)=>`<button data-j="${i}">${esc(short(g))}</button>`).join('')}</div>`;
-    }
-  }
-  gs.forEach((g,i)=>{
+  const gs=groups(tab),mat=tab==='meal'||tab==='own',v=mat?cur():null;let h='';
+  if(v!==null)h+=chips(gs,v);
+  if(tab==='meal'&&v===null)h+=foodTable(f,todo);
+  else if(tab==='own'&&v===null)h+=ownTable(f,todo);
+  else if(tab==='pack')h+=packCards(gs,f,todo);
+  else gs.forEach((g,i)=>{
+    if(v!==null&&g!==v)return;
     const all=items.filter(x=>x.tab===tab&&x.group===g);
     const show=all.filter(x=>(!todo||!x.done)&&(!f||[x.name,x.note,x.qty,g].join(' ').toLowerCase().includes(f)));
-    if(!show.length&&(f||todo))return;
+    if(!show.length&&(f||todo)&&v===null)return;
     const left=all.filter(x=>!x.done).length;
-    h+=`<section id="g-${i}"><h2><b class="t">${esc(g)}</b><span>${left?'還有 '+left+' 項':all.length?'完成':'還沒有項目'}</span><button data-h="${i}" aria-label="修改標題 ${esc(g)}">改標題</button></h2><ul>`+show.map(x=>`<li class="${x.done?'on':''}"><label><input type="checkbox" id="c-${esc(x.id)}" data-c="${esc(x.id)}" ${x.done?'checked':''}><span><b>${esc(x.name)}</b>${x.qty?`<i>${esc(x.qty)}</i>`:''}${x.note?`<em>${esc(x.note)}</em>`:''}</span></label><button data-e="${esc(x.id)}" aria-label="修改 ${esc(x.name)}">修改</button></li>`).join('')+`</ul><button class="more" data-g="${i}">＋ 加到這一類</button></section>`;
+    h+=`<section id="g-${i}" class="${v!==null?'view':''}"><h2><b class="t">${esc(g)}</b><span>${leftText(left,all.length)}</span><button data-h="${i}" aria-label="修改標題 ${esc(g)}">改標題</button></h2><ul>${show.map(li).join('')}</ul><button class="more" data-g="${i}">＋ 加到這一類</button></section>`;
   });
   if(!h)h=`<p>${f||todo?'沒有符合的項目。':'這一頁還沒有內容，先新增一個標題。'}</p>`;
-  if(!f&&!todo)h+='<button id="newg">＋ 新增標題</button>';
+  if(!f&&!todo&&v===null)h+=`<button id="newg">＋ ${{meal:'新增一餐',own:'新增一個人',pack:'新增一箱'}[tab]||'新增標題'}</button>`;
   $('list').innerHTML=h;
   document.querySelectorAll('[data-half]').forEach(e=>e.indeterminate=true);
-  if(/^(c-|s-|tab-)/.test(focus||''))$(focus)?.focus({preventScroll:true});
+  if(/^(c-|m-|p-|tab-)/.test(focus||''))$(focus)?.focus({preventScroll:true});
 }
+let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;render()}});
 
 // ---- 同步 ----
 async function call(body,ms=40000){
@@ -286,16 +378,16 @@ function open(id,g){
 const ready=()=>{if(loaded)return true;toast('清單還沒連上，請稍後再試');return false};
 $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;store.set('tab',tab);render();scrollTo(0,Math.min(scrollY,document.querySelector('header').offsetHeight))};
 $('find').oninput=render;$('todo').onchange=render;
-$('add').onclick=()=>ready()&&open(null,groups(tab)[0]);
+$('add').onclick=()=>{if(!ready())return;(tab==='meal'||tab==='own')&&cur()===null?openF(null,tab):open(null,cur()??groups(tab)[0])};
+function setView(g){views={...views,[tab]:g};store.set('views',views);render();const n=document.querySelector('header').offsetHeight;if(scrollY>n)scrollTo(0,n)}
 $('list').onclick=e=>{
   const b=e.target.closest('button');if(!b||!ready())return;const d=b.dataset,gs=groups(tab);
-  if(d.e)open(d.e);else if(d.k)openF(d.k);else if(d.newfood)openF(null);else if(d.g)open(null,gs[d.g]);else if(d.h)openG(gs[d.h]);else if(b.id==='newg')openG(null);
-  else if(d.j)$('g-'+d.j)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  if(d.e)open(d.e);else if(d.k)openF(d.k,'meal');else if(d.w)openF(d.w,'own');else if(d.newfood)openF(null,'meal');else if(d.newown)openF(null,'own');else if(d.v)setView(d.v==='-1'?null:gs[d.v]);else if(d.m)setView(d.m);else if(d.cat){openC.set(d.cat,b.getAttribute('aria-expanded')!=='true');render()}else if(d.p){const g=gs[d.p];openP.has(g)?openP.delete(g):openP.add(g);render()}else if(d.g)open(null,gs[d.g]);else if(d.h)openG(gs[d.h]);else if(b.id==='newg')openG(null);
 };
 $('list').onchange=e=>{
-  const c=e.target.dataset.c,s=e.target.dataset.s,done=e.target.checked;if(!ready()){render();return}
+  const c=e.target.dataset.c,s=e.target.dataset.ids,done=e.target.checked;if(!ready()){render();return}
   if(c)push(put(c,{done}));
-  else if(s){const t=totals().find(t=>t.name===s);if(t)push(...t.xs.filter(x=>x.done!==done).map(x=>put(x.id,{done})))}
+  else if(s){const w=s.split(' ');push(...items.filter(x=>w.includes(x.id)&&x.done!==done).map(x=>put(x.id,{done})))}
 };
 $('ft').onchange=()=>fillGroups();
 $('fg').onchange=()=>{const n=$('fg').value===NEW;$('newbox').hidden=!n;if(n)$('fx').focus()};
@@ -316,42 +408,55 @@ $('del').onclick=()=>{
 };
 $('undo').onclick=()=>{$('toast').hidden=true;const f=undoFn;undoFn=null;f?.()};
 
-// ---- 全部食材：改總表就是改每一餐 ----
-let food=null,rows=[];
-function openF(k){
-  food=k===null?null:totals().find(t=>t.name===k)||null;if(k!==null&&!food)return;
-  const xs=food?food.xs:[],gs=groups('meal').filter(g=>g!==ANY&&(g!==NONE||xs.some(x=>x.group===g)));
-  rows=[...gs,ANY];
-  $('fh').textContent=food?'修改食材':'新增食材';$('f1').value=food?food.name:'';
-  $('fr').innerHTML=rows.map((g,i)=>{const x=xs.find(x=>x.group===g),n=esc(gs.filter(o=>short(o)===short(g)).length>1?g:short(g));return `<div class="mr"><label><input type="checkbox" id="fc-${i}" ${x?'checked':''}>${n}</label><input type="text" id="fq-${i}" value="${esc(x?.qty)}" maxlength="40" placeholder="數量" aria-label="${n}的數量" autocomplete="off"></div>`}).join('');
-  $('fs').hidden=!!food;$('f2').checked=false;$('f4').hidden=true;
+// ---- 總表的新增和修改：食材（每一餐）和自備（每個人）共用 ----
+let food=null,rows=[],mode='meal';
+const keyOf=n=>mode==='own'?n:key(n)||n;
+function openF(k,m){
+  mode=m;const own=m==='own',w=own?'物品':'食材';
+  food=k===null?null:totals(m).find(t=>t.name===k)||null;if(k!==null&&!food)return;
+  const xs=food?food.xs:[],gs=groups(m).filter(g=>g!==ANY&&(g!==NONE||xs.some(x=>x.group===g)));
+  rows=own?gs:[...gs,ANY];
+  $('fh').textContent=(food?'修改':'新增')+w;$('f1').value=food?food.name:'';$('f1').parentElement.firstChild.data=w+'名稱';
+  $('f6').textContent=own?'誰要帶':'哪幾餐要用';
+  $('fr').innerHTML=rows.map((g,i)=>{const x=xs.find(x=>x.group===g),n=esc(gs.filter(o=>short(o)===short(g)).length>1?g:short(g));return `<div class="mr"><label><input type="checkbox" id="fc-${i}" ${x?'checked':''}>${n}</label><input type="text" id="fq-${i}" value="${esc(x?.qty)}" maxlength="40" placeholder="${own?'數量可不填':'數量'}" aria-label="${n}的數量" autocomplete="off"></div>`}).join('');
+  const nt=[...new Set(xs.map(x=>x.note||''))];$('f7').hidden=!own;$('f8').value=nt.length===1?nt[0]:'';$('f8').placeholder=nt.length>1?'每個人的備註不同，填了會全部改成一樣':'可不填';
+  $('f9').hidden=!own;$('fi').checked=own&&food?impOf(food.name):false;
+  $('fa').hidden=own;$('f5').innerHTML=(food?[]:['自動判斷']).concat(CATS).map(c=>`<option>${c}</option>`).join('');if(food&&!own)$('f5').value=catOf(food.name);
+  $('fs').hidden=!!food||own;$('f2').checked=false;$('f4').hidden=true;
   const sg=groups('shop');$('f3').innerHTML=(sg.length?sg:['要買的']).map(g=>`<option value="${esc(g)}">${esc(g)}</option>`).join('');
-  $('fdel').hidden=!food;$('fp').textContent=food?'按「刪除食材」會從這裡拿掉：'+[...new Set(xs.map(x=>short(x.group)))].join('、'):'';
+  $('fdel').hidden=!food;$('fdel').textContent='刪除'+w;$('fp').textContent=food?`按「刪除${w}」會從這裡拿掉：`+[...new Set(xs.map(x=>short(x.group)))].join('、'):'';
   $('fd').showModal();if(!food)$('f1').focus();
 }
 $('fr').oninput=e=>{const m=e.target.id.match(/^fq-(\d+)$/);if(m&&e.target.value.trim())$('fc-'+m[1]).checked=true};
 $('f2').onchange=()=>$('f4').hidden=!$('f2').checked;
 $('ff').onsubmit=e=>{
-  e.preventDefault();const name=$('f1').value.trim(),k=key(name)||name;if(!name)return;
-  if(k!==food?.name&&totals().some(t=>t.name===k)){$('fp').textContent=`總表裡已經有「${k}」了，請直接修改那一項。`;return}
+  e.preventDefault();const own=mode==='own',name=$('f1').value.trim(),k=keyOf(name);if(!name)return;
+  if(k!==food?.name&&totals(mode).some(t=>t.name===k)){$('fp').textContent=`總表裡已經有「${k}」了，請直接修改那一項。`;return}
   const xs=food?food.xs:[];let on=rows.map((g,i)=>({g,on:$('fc-'+i).checked,qty:$('fq-'+i).value.trim()}));
-  if(!on.some(r=>r.on)){if(food){$('fp').textContent='至少選一餐，或選「不指定餐」。';return}on[on.length-1].on=true}
-  const ops=[],made=[],touched=new Map(),now=Date.now();
-  const tail=x=>(x.name.match(/[（(].*?[）)]\s*$/)||[''])[0];
+  if(!on.some(r=>r.on)){if(own||food){$('fp').textContent=own?'至少選一個人，或選「共用」。':'至少選一餐，或選「不指定餐」。';return}on[on.length-1].on=true}
+  const ops=[],made=[],touched=new Map(),now=Date.now(),note=$('f8').value.trim(),same=new Set(xs.map(x=>x.note||'')).size<2;
+  const tail=x=>own?'':(x.name.match(/[（(].*?[）)]\s*$/)||[''])[0];
   on.forEach((r,i)=>{
     const mine=xs.filter(x=>x.group===r.g);
     if(!r.on){for(const x of mine){touched.set(x.id,x);ops.push(del(x.id))}return}
-    if(!mine.length){const id=uid('n')+i;made.push(id);ops.push(add(id,{tab:'meal',group:r.g,name,qty:r.qty,note:'',done:false,order:now+i}));return}
-    mine.forEach((x,j)=>{const d={};if(food&&name!==food.name)d.name=name+(/[（(]/.test(name)?'':tail(x));if(!j&&r.qty!==(x.qty||''))d.qty=r.qty;if(Object.keys(d).length){touched.set(x.id,x);ops.push(put(x.id,d))}});
+    if(!mine.length){const id=uid('n')+i;made.push(id);ops.push(add(id,{tab:mode,group:r.g,name,qty:r.qty,note:own?note:'',done:false,order:now+i}));return}
+    mine.forEach((x,j)=>{const d={};if(food&&name!==food.name)d.name=name+(/[（(]/.test(name)?'':tail(x));if(!j&&r.qty!==(x.qty||''))d.qty=r.qty;if(own&&(same||note)&&note!==(x.note||''))d.note=note;if(Object.keys(d).length){touched.set(x.id,x);ops.push(put(x.id,d))}});
   });
+  // 重要或分類：和自動判斷不同才另外記
+  const pre=own?'_p-':'_c-',id0=food&&pre+hash(food.name),id1=pre+hash(k),want=own?$('fi').checked:$('f5').value;
+  const auto=own?impGuess(k):(CATS[RULE.find(r=>r[1].test(k))?.[0]??5]);
+  if(id0&&id0!==id1&&cfg.has(id0)){touched.set(id0,cfg.get(id0));ops.push(del(id0))}
+  const c=cfg.get(id1),diff=want!=='自動判斷'&&want!==auto;
+  if(diff){if(!c||(own?c.done!==want:c.qty!==want)){if(c)touched.set(id1,c);else made.push(id1);ops.push(add(id1,{tab:mode,group:own?'_p':'_c',name:k,qty:own?'':want,done:own&&want,order:0}))}}
+  else if(c){touched.set(id1,c);ops.push(del(id1))}
   let extra='';
-  if(!food&&$('f2').checked){
+  if(!food&&!own&&$('f2').checked){
     if(items.some(x=>x.tab==='shop'&&key(x.name)===k))extra='，採買裡本來就有了';
     else{const id=uid('n')+'s';made.push(id);const u=on.filter(r=>r.on);ops.push(add(id,{tab:'shop',group:$('f3').value,name,qty:sum(u.map(r=>r.qty))||u.map(r=>r.qty).filter(Boolean).join('、'),note:u.filter(r=>r.g!==ANY).map(r=>short(r.g)).join('、')+(u.some(r=>r.g!==ANY)?'用':''),done:false,order:now}));extra='，也加到採買了'}
   }
   $('fd').close();if(!ops.length)return;
   push(...ops);
-  toast((food?'已修改食材':'已新增食材')+extra,()=>push(...made.map(del),...[...touched.values()].map(x=>add(x.id,raw(x)))));
+  toast((food?'已修改':'已新增')+(own?'物品':'食材')+extra,()=>push(...made.map(del),...[...touched.values()].map(x=>add(x.id,raw(x)))));
 };
 $('fdel').onclick=()=>{
   const t=food;$('fd').close();push(...t.xs.map(x=>del(x.id)));
@@ -360,7 +465,7 @@ $('fdel').onclick=()=>{
 
 // ---- 標題 ----
 function openG(g){
-  curG=g;$('gh').textContent=g===null?'新增標題':'修改標題';$('gn').value=g||'';$('gp').textContent='';
+  curG=g;$('gh').textContent=g===null?{meal:'新增一餐',own:'新增一個人',pack:'新增一箱'}[tab]||'新增標題':'修改標題';$('gn').value=g||'';$('gp').textContent='';
   const n=items.filter(x=>x.tab===tab&&x.group===g).length;
   $('mv').hidden=g===null||g===NONE;$('gdel').hidden=g===null||(g===NONE&&n>0);
   if(g!==null)$('gp').textContent=n&&g!==NONE?`裡面有 ${n} 項。刪除標題時，項目會移到「${NONE}」。`:'';
@@ -372,7 +477,7 @@ $('gf').onsubmit=e=>{
   if(groups(tab).includes(n)){$('gp').textContent='這一頁已經有這個標題了，換一個名稱。';return}
   if(curG===null){push(G(uid('_g-'),tab,n,Date.now()));$('gd').close();toast('已新增標題');return}
   const o=curG,t=tab,sw=(a,b)=>[...[...cfg.values()].filter(c=>c.group==='_g'&&c.tab===t&&c.name===a).map(c=>put(c.id,{name:b})),...items.filter(x=>x.tab===t&&x.group===a).map(x=>put(x.id,{group:b}))];
-  push(...sw(o,n));$('gd').close();toast('已改標題',()=>push(...sw(n,o)));
+  if(views[t]===o){views={...views,[t]:n};store.set('views',views)}if(openP.delete(o))openP.add(n);push(...sw(o,n));$('gd').close();toast('已改標題',()=>push(...sw(n,o)));
 };
 function move(by){
   const l=groupList(tab).filter(g=>g.name!==NONE),i=l.findIndex(g=>g.name===curG),j=i+by;
