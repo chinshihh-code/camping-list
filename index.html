@@ -27,9 +27,9 @@ button{cursor:pointer;min-height:44px;border:0;background:none}
 <style>
 header{position:relative;height:132px;background:#0d1838 url(scene.svg) no-repeat;background-size:657px auto;background-position:min(0px,calc(100vw - 398px)) 100%;color:#fff;padding:0 16px;display:flex;flex-direction:column;justify-content:center}
 h1{font-size:27px;font-weight:900;line-height:1.15;margin:0 0 5px;max-width:calc(100% - 90px);text-shadow:0 1px 8px #0d1838}
-header p{margin:0;font-weight:500;font-size:14px;line-height:1.35;max-width:235px;text-wrap:balance;word-break:keep-all;color:#eef0fb;text-shadow:0 1px 6px #0d1838,0 0 3px #0d1838}
+header p{margin:0;font-weight:500;font-size:13px;line-height:1.4;text-wrap:balance;word-break:keep-all;color:#eef0fb;text-shadow:0 1px 6px #0d1838,0 0 3px #0d1838}
 #set{position:absolute;top:8px;right:8px;min-height:44px;padding:0 14px;border-radius:99px;background:#0d1838b0;color:#fff;font-size:15px;font-weight:700}
-@media(min-width:640px){header{height:160px;background-size:cover;background-position:50% 88%;padding-inline:max(16px,calc(50vw - 414px))}h1{font-size:34px}header p{font-size:16px;max-width:300px}}
+@media(min-width:640px){header{height:160px;background-size:cover;background-position:50% 88%;padding-inline:max(16px,calc(50vw - 414px))}h1{font-size:34px}header p{font-size:16px}#sub b{font-size:20px}}
 </style>
 <header><h1 id="ttl">露營準備清單</h1><p id="sub">準備出發囉</p><button id="set">設定</button>
 </header>
@@ -105,6 +105,9 @@ h2 .t{flex:1;overflow-wrap:anywhere}h2 button{flex:none;font-size:15px;font-weig
 #ll button{display:block;width:100%;text-align:left;border-bottom:1px solid var(--line);padding:9px 0}#ll b{display:block;font-weight:700}#ll span{display:block;color:var(--soft);font-size:15px}
 #vl label{display:flex;gap:10px;align-items:center;min-height:44px;border-bottom:1px solid var(--line);font-size:16px}#vl label input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--btn)}#vl .v{padding:8px 0;border-bottom:1px solid var(--line)}#vl em{font-style:normal;color:var(--soft);font-size:14px;margin-left:auto;text-align:right}
 .menu .lib{display:block;border-top:1px solid var(--line);color:var(--btn);font-weight:700}
+#sub b{display:block;font-size:17px;font-weight:900;color:#ffd58a}#sub span{white-space:nowrap}
+.trip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}.trip label:first-child{grid-column:1/-1}.trip input{-webkit-appearance:none;appearance:none;min-width:0}
+#hl button small{display:block;font-weight:400;color:var(--soft);font-size:13px}#hl .line{padding:9px 14px;text-align:left}
 .clr{color:var(--red)!important}
 .jump button[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}
 .view li{font-size:18px}.view li label{padding:14px 0}.view li input{width:30px;height:30px}.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.jump button{border:1px solid var(--soft);border-radius:99px;padding:0 14px;font-weight:700;font-size:15px}
@@ -165,13 +168,13 @@ dialog h3{font-size:17px;margin:22px 0 2px}dialog p{margin:6px 0;color:var(--sof
 <div class="acts"><button type="button" class="del" id="fdel">刪除食材</button><button type="button" data-x="fd" style="padding:0 12px">取消</button><button class="main">儲存</button></div></form></dialog>
 <dialog id="sd" aria-labelledby="sh"><form id="sf"><h2 id="sh">設定</h2>
 <label>網站標題<input id="s1" required maxlength="40" autocomplete="off"></label>
-<label>日期和人數<input id="s2" maxlength="80" autocomplete="off"></label>
+<div class="trip"><label>第幾露<input id="sn" type="number" inputmode="numeric" min="1" max="9999" required></label><label>開始<input id="sa" type="date" required></label><label>結束<input id="sb" type="date" required></label></div>
 <h3>分頁名稱</h3><p>取消勾選就會隱藏，內容不會刪掉。</p><div id="st"></div><p id="sp" role="status"></p>
 <div class="acts"><button type="button" data-x="sd" style="padding:0 12px">取消</button><button class="main">儲存</button></div>
 <h3>下一次露營</h3><button type="button" class="line" id="next">開始下一次露營</button><button type="button" class="line" id="hist">看以前的紀錄</button></form></dialog>
 <dialog id="nd" aria-labelledby="nh"><form id="nf"><h2 id="nh">開始下一次露營</h2>
 <p>會先把現在的清單存成一份紀錄，再清掉所有打勾。項目都會留著。</p>
-<label>這次的日期和人數<input id="n1" required maxlength="80" placeholder="例如 2/14（六）到 2/16（一），2 大 2 小" autocomplete="off"></label><p id="np" role="status"></p>
+<div class="trip"><label>第幾露<input id="nn" type="number" inputmode="numeric" min="1" max="9999" required></label><label>開始<input id="na" type="date" required></label><label>結束<input id="nb" type="date" required></label></div><p id="np" role="status"></p>
 <div class="acts"><button type="button" data-x="nd" style="padding:0 12px">取消</button><button class="main" id="ngo">存紀錄並開始</button></div></form></dialog>
 <dialog id="hd" aria-labelledby="hh"><h2 id="hh">以前的紀錄</h2><div id="hl" class="rec"></div><div class="acts"><button type="button" id="hb" hidden style="padding:0 12px">回列表</button><button type="button" class="main" data-x="hd">關閉</button></div></dialog>
 <dialog id="dlg" aria-labelledby="dt"><form id="form">
@@ -215,6 +218,22 @@ function groupList(t){
   return [...m.values()].sort((a,b)=>last(a.name)-last(b.name)||a.pos-b.pos);
 }
 const groups=t=>groupList(t).map(g=>g.name);
+// ---- 第幾露和日期 ----
+const trip=()=>{const c=cfg.get('_trip');return c&&c.qty?{n:+c.name,a:c.qty,b:c.note||c.qty}:null};
+const day=d=>{const[y,m,k]=d.split('-').map(Number);return `${y}/${m}/${k}（${'日一二三四五六'[new Date(y,m-1,k).getDay()]}）`};
+const days=p=>p.a===p.b?day(p.a):day(p.a)+'到 '+day(p.b),full=p=>`第 ${p.n} 露 ${days(p)}`;
+const setTrip=p=>add('_trip',{tab:'shop',group:'_',name:String(p.n),qty:p.a,note:p.b,done:false,order:0});
+function readTrip(k,out){
+  const p={n:+$(k+'n').value,a:$(k+'a').value,b:$(k+'b').value};
+  if(!(p.n>0&&Number.isInteger(p.n))||!p.a||!p.b){$(out).textContent='請填第幾露和開始、結束日期。';return null}
+  if(p.b<p.a){$(out).textContent='結束日期比開始日期早，請再看一下。';return null}
+  return p;
+}
+function firstTrip(){
+  if(cfg.has('_trip'))return;
+  const t=cfg.get('_sub')?.name||info.sub||'',d=[...t.matchAll(/(?:(\d{4})\/)?(\d{1,2})\/(\d{1,2})/g)].slice(0,2).map(m=>`${m[1]||new Date().getFullYear()}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`);
+  if(d.length)push(setTrip({n:+(t.match(/(\d+)\s*露/)?.[1]||210),a:d[0],b:d[1]||d[0]}));
+}
 function rebuild(){
   const m=new Map((base||[]).map(x=>[x.id,x]));
   for(const o of queue){if(o.op==='del')m.delete(o.id);else if(m.has(o.id)||o.isNew)m.set(o.id,{done:false,qty:'',note:'',...m.get(o.id),...o.data,id:o.id})}
@@ -223,7 +242,7 @@ function rebuild(){
   loaded=base!==null;
   const on=tabs().filter(t=>!t.off);if(!on.some(t=>t.k===tab)&&on.length)tab=on[0].k;
   $('ttl').textContent=cfg.get('_title')?.name||'露營準備清單';
-  $('sub').textContent=cfg.get('_sub')?.name||info.sub||'準備出發囉';
+  const p=trip();if(p)$('sub').innerHTML=`<b>第 ${p.n} 露</b><span>${esc(days(p))}</span>`;else $('sub').textContent=cfg.get('_sub')?.name||info.sub||'準備出發囉';
   render();
 }
 function push(...ops){queue.push(...ops);store.set('queue',queue);rebuild();sync()}
@@ -404,7 +423,7 @@ async function sync(){
     else throw 0;
   }catch{msg(loaded?status():'連不上清單，請檢查網路。會自動再試。')}
   busy=false;
-  if(token&&loaded&&base&&$('msg').hidden)migrate();
+  if(token&&loaded&&base&&$('msg').hidden){firstTrip();migrate()}
   if(again)sync();
 }
 $('gate').oncancel=e=>e.preventDefault();
@@ -713,41 +732,43 @@ $('gdel').onclick=()=>{
 // ---- 設定、下一次露營、紀錄 ----
 document.addEventListener('click',e=>{const x=e.target.dataset?.x;if(x)$(x).close()});
 $('set').onclick=()=>{
-  if(!ready())return;$('s1').value=$('ttl').textContent;$('s2').value=$('sub').textContent;$('sp').textContent='';
+  if(!ready())return;$('s1').value=$('ttl').textContent;{const p=trip();$('sn').value=p?.n||'';$('sa').value=p?.a||'';$('sb').value=p?.b||''}$('sp').textContent='';
   $('st').innerHTML=tabs().map(t=>`<div class="row"><input type="text" id="tn-${t.k}" value="${esc(t.name)}" maxlength="12" required aria-label="分頁名稱"><label><input type="checkbox" id="to-${t.k}" ${t.off?'':'checked'}>顯示</label></div>`).join('');
   $('sd').showModal();
 };
+for(const k of['s','n'])$(k+'a').onchange=()=>{if(!$(k+'b').value||$(k+'b').value<$(k+'a').value)$(k+'b').value=$(k+'a').value};
 $('sf').onsubmit=e=>{
   e.preventDefault();const now=tabs(),ops=[];
   if(!now.some(t=>$('to-'+t.k).checked)){$('sp').textContent='至少要顯示一個分頁。';return}
   if($('s1').value.trim()&&$('s1').value.trim()!==$('ttl').textContent)ops.push(setCfg('_title',$('s1').value.trim()));
-  if($('s2').value.trim()&&$('s2').value.trim()!==$('sub').textContent)ops.push(setCfg('_sub',$('s2').value.trim()));
+  const p=readTrip('s','sp'),o=trip();if(!p)return;if(!o||full(o)!==full(p))ops.push(setTrip(p));
   for(const t of now){const n=$('tn-'+t.k).value.trim()||t.name,off=!$('to-'+t.k).checked;if(n!==t.name||off!==t.off)ops.push(setCfg('_t-'+t.k,n,off))}
   if(ops.length)push(...ops);$('sd').close();toast('已儲存設定');
 };
 const needNew=()=>{if(ver>1)return false;$('sd').close();toast('要先更新試算表裡的程式，才能用這個功能');return true};
 let rid='';
-$('next').onclick=()=>{if(needNew())return;rid=uid('r');$('n1').value='';$('np').textContent='';$('sd').close();$('nd').showModal();$('n1').focus()};
+$('next').onclick=()=>{if(needNew())return;rid=uid('r');$('nn').value=(trip()?.n||0)+1;$('na').value='';$('nb').value='';$('np').textContent='';$('sd').close();$('nd').showModal()};
 $('nf').onsubmit=async e=>{
-  e.preventDefault();const sub=$('n1').value.trim();if(!sub)return;
+  e.preventDefault();const p=readTrip('n','np');if(!p)return;const sub=full(p),was=trip();
   if(queue.length||busy){$('np').textContent='還有修改正在上傳，請過幾秒再按一次。';sync();return}
   $('ngo').disabled=true;$('np').textContent='正在存紀錄…';busy=true;
   try{
-    const r=await call({token,action:'next',sub,rid,old:$('sub').textContent},90000);
-    if(!r.ok)throw 0;take(r);rebuild();$('nd').close();toast('已存好紀錄，新的清單可以開始用了');
+    const r=await call({token,action:'next',sub,rid,old:was?full(was):$('sub').textContent},90000);
+    if(!r.ok)throw 0;take(r);rebuild();push(setTrip(p));$('nd').close();toast(`已存好紀錄，第 ${p.n} 露可以開始準備了`);
   }catch{$('np').textContent='沒有完成，請確認網路後再按一次。'}
-  busy=false;$('ngo').disabled=false;
+  busy=false;$('ngo').disabled=false;if(queue.length)sync();
 };
 async function records(){
   $('hb').hidden=true;$('hh').textContent='以前的紀錄';$('hl').textContent='讀取中…';
   try{const r=await call({token,action:'records'});if(!r.ok)throw 0;
-    $('hl').innerHTML=r.list.length?r.list.map(n=>`<button class="line" data-r="${esc(n)}">${esc(n)}</button>`).join(''):'<p>還沒有紀錄。按「開始下一次露營」時，會自動存一份。</p>';
+    const no=n=>+(n.match(/(\d+)\s*露/)?.[1]||0);r.list.sort((a,b)=>no(b)-no(a)||(a<b?1:-1));
+    $('hl').innerHTML=r.list.length?r.list.map(n=>{const m=n.match(/^紀錄 (\S+) \d+ ?(.*)$/);return `<button class="line" data-r="${esc(n)}">${esc((m?.[2]||n).replace(/^(第 \d+ 露) .*$/,'$1'))}${m?`<small>${esc(m[2].match(/^第 \d+ 露 (.+)$/)?.[1].replace(/-/g,'/')||m[1]+' 存的')}</small>`:''}</button>`}).join(''):'<p>還沒有紀錄。按「開始下一次露營」時，會自動存一份。</p>';
   }catch{$('hl').textContent='讀不到紀錄，請檢查網路。'}
 }
 $('hist').onclick=()=>{if(needNew())return;$('sd').close();$('hd').showModal();records()};
 $('hb').onclick=records;
 $('hl').onclick=async e=>{
-  const n=e.target.dataset?.r;if(!n)return;$('hh').textContent=n;$('hl').textContent='讀取中…';$('hb').hidden=false;
+  const n=e.target.closest('[data-r]')?.dataset.r;if(!n)return;$('hh').textContent=n.match(/^紀錄 \S+ \d+ ?(.+)$/)?.[1]||n;$('hl').textContent='讀取中…';$('hb').hidden=false;
   try{const r=await call({token,action:'record',name:n});if(!r.ok)throw 0;
     const c=new Map(r.items.filter(x=>x.id[0]==='_').map(x=>[x.id,x])),xs=r.items.filter(x=>x.id[0]!=='_').sort((a,b)=>a.order-b.order);
     $('hl').innerHTML=TAB0.map(([k,nm])=>{const a=xs.filter(x=>x.tab===k);if(!a.length)return'';
